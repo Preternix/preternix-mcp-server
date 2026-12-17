@@ -1,0 +1,243 @@
+{
+  "name": "TikTok and YouTube Trend Tracker",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "fab7b327-cf4a-49c5-8cbd-e08cde5822ec",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"query\": \"specialty coffee\",\n  \"maxPerPlatform\": 10\n}",
+        "options": {}
+      },
+      "id": "ac68106e-ac81-43a2-83ba-133f1751a112",
+      "name": "Run Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ],
+      "notes": "Edit the values here before running. Each Apify step uses your Apify account.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/vWLDh80tLmggRWba3/run-sync-get-dataset-items?build=latest&memory=512&timeout=120&maxTotalChargeUsd=1",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ searchQueries: [$json.query], resultsPerInput: $json.maxPerPlatform, sortOrder: \"mostRecent\", datePosted: \"thisWeek\" }) }}",
+        "options": {
+          "timeout": 130000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "41dbceb7-93b2-4ee6-888c-9152bc71cc9e",
+      "name": "Search TikTok",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        -120
+      ],
+      "notes": "Runs deepmine/tiktok-scraper on Apify. Select an HTTP Header Auth credential with Authorization set to Bearer followed by your Apify token.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/5VwXmeTWZgeo0fxXf/run-sync-get-dataset-items?build=latest&memory=512&timeout=120&maxTotalChargeUsd=1",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ searchQueries: [$json.query], maxResults: $json.maxPerPlatform, maxResultsShorts: 0, maxResultStreams: 0, sortingOrder: \"date\", dateFilter: \"week\" }) }}",
+        "options": {
+          "timeout": 130000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "365d11bb-c166-45a5-8ff7-f4ecfa817ea1",
+      "name": "Search YouTube",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        120
+      ],
+      "notes": "Runs deepmine/youtube-scraper on Apify. Select an HTTP Header Auth credential with Authorization set to Bearer followed by your Apify token.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "append"
+      },
+      "id": "07e3e4b3-ef61-4e05-8902-52e4e0986450",
+      "name": "Wait for Both Platforms",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function rows(value) {\n  if (!Array.isArray(value)) throw new Error('Apify did not return a dataset array');\n  return value.filter(row => row && typeof row === 'object' && !Array.isArray(row));\n}\nconst tiktok = rows($('Search TikTok').first().json.body).map(row => ({ platform: 'TikTok', id: row.videoId, url: row.url,\n  title: row.caption, creator: row.creatorName, views: row.plays, postedAt: row.postedAt }));\nconst youtube = rows($('Search YouTube').first().json.body).map(row => ({ platform: 'YouTube', id: row.id, url: row.url,\n  title: row.title, creator: row.channelName, views: row.viewCount, postedAt: row.date }));\nconst seen = new Set();\nreturn [...tiktok, ...youtube].flatMap(row => {\n  const { platform, id, url, title, creator, views, postedAt } = row;\n  const key = platform + ':' + (id ?? url);\n  if (!url || seen.has(key)) return [];\n  seen.add(key);\n  return [{ json: { platform, id: String(id ?? ''), url, title: title ?? '', creator: creator ?? '', views: views ?? '', postedAt: postedAt ?? '' } }];\n});"
+      },
+      "id": "7dbb44a6-4359-4eaa-8353-f7661b4829df",
+      "name": "Normalize Trends",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "c815ec9a-da65-460a-8a49-d473677c9a84",
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1200,
+        0
+      ],
+      "notes": "Select a Sheets credential, a spreadsheet, and a tab. Put these headers in row 1: platform, id, url, title, creator, views, postedAt.",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Settings": {
+      "main": [
+        [
+          {
+            "node": "Search TikTok",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Search YouTube",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search TikTok": {
+      "main": [
+        [
+          {
+            "node": "Wait for Both Platforms",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search YouTube": {
+      "main": [
+        [
+          {
+            "node": "Wait for Both Platforms",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Wait for Both Platforms": {
+      "main": [
+        [
+          {
+            "node": "Normalize Trends",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Trends": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

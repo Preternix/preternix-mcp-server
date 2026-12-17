@@ -1,0 +1,12 @@
+# Legacy local-launch metadata. Smithery no longer offers self-service publishing.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: [apifyToken]
+    properties:
+      apifyToken:
+        type: string
+        description: An API token from your Apify account.
+  commandFunction: |-
+    (config) => ({ command: 'node', args: ['/app/dist/cli.js'], env: { APIFY_TOKEN: config.apifyToken } })

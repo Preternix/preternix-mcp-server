@@ -1,0 +1,628 @@
+{
+  "verifiedAt": "2026-12-17",
+  "actors": {
+    "deepmine/google-maps-scraper": {
+      "id": "deepmine/google-maps-scraper",
+      "title": "Google Maps Scraper",
+      "pricing": {
+        "effectiveAt": "2026-12-13T17:38:48.000Z",
+        "events": {
+          "apify-default-dataset-item": {
+            "title": "Place",
+            "usd": {
+              "BRONZE": 0.00007,
+              "FREE": 0.00007,
+              "GOLD": 0.00005,
+              "SILVER": 0.00006
+            }
+          }
+        }
+      },
+      "runs30": {
+        "total": 507,
+        "succeeded": 494
+      }
+    },
+    "deepmine/google-maps-reviews-scraper": {
+      "id": "deepmine/google-maps-reviews-scraper",
+      "title": "Google Maps Reviews Scraper",
+      "pricing": {
+        "effectiveAt": "2026-12-13T17:38:49.000Z",
+        "events": {
+          "apify-default-dataset-item": {
+            "title": "Review",
+            "usd": {
+              "FREE": 0.000035,
+              "BRONZE": 0.000035,
+              "SILVER": 0.00003,
+              "GOLD": 0.000025
+            }
+          }
+        }
+      },
+      "runs30": {
+        "total": 584,
+        "succeeded": 563
+      }
+    },
+    "deepmine/tiktok-scraper": {
+      "id": "deepmine/tiktok-scraper",
+      "title": "TikTok Scraper",
+      "pricing": {
+        "effectiveAt": "2026-12-13T17:38:52.000Z",
+        "events": {
+          "apify-default-dataset-item": {
+            "title": "Video",
+            "usd": {
+              "FREE": 0.00025,
+              "BRONZE": 0.00025,
+              "SILVER": 0.00022,
+              "GOLD": 0.00019
+            }
+          }
+        }
+      },
+      "runs30": {
+        "total": 21787,
+        "succeeded": 21366
+      }
+    },
+    "deepmine/tiktok-search-api": {
+      "id": "deepmine/tiktok-search-api",
+      "title": "TikTok Search API & Scraper: Video Search by Keyword",
+      "pricing": {
+        "effectiveAt": "2026-12-13T17:38:51.000Z",
+        "events": {
+          "apify-default-dataset-item": {
+            "title": "result",
+            "usd": {
+              "FREE": 0.00024,
+              "BRONZE": 0.00024,
+              "SILVER": 0.00021,
+              "GOLD": 0.00017
+            }
+          }
+        }
+      },
+      "runs30": {
+        "total": 63658,
+        "succeeded": 62278
+      }
+    },
+    "deepmine/youtube-scraper": {
+      "id": "deepmine/youtube-scraper",
+      "title": "YouTube Scraper",
+      "pricing": {
+        "effectiveAt": "2026-12-13T17:39:07.000Z",
+        "events": {
+          "apify-default-dataset-item": {
+            "title": "Video",
+            "usd": {
+              "BRONZE": 0.00025,
+              "FREE": 0.00025,
+              "GOLD": 0.00019,
+              "SILVER": 0.00022
+            }
+          }
+        }
+      },
+      "runs30": {
+        "total": 1338,
+        "succeeded": 1335
+      }
+    },
+    "deepmine/linkedin-jobs-search": {
+      "id": "deepmine/linkedin-jobs-search",
+      "title": "LinkedIn Jobs Scraper",
+      "pricing": {
+        "effectiveAt": "2026-12-17T01:11:27.000Z",
+        "events": {
+          "apify-default-dataset-item": {
+            "title": "Job",
+            "usd": {
+              "FREE": 0.000055,
+              "BRONZE": 0.000055,
+              "SILVER": 0.000052,
+              "GOLD": 0.000049
+            }
+          }
+        }
+      },
+      "runs30": {
+        "total": 392,
+        "succeeded": 363
+      }
+    },
+    "deepmine/instagram-scraper": {
+      "id": "deepmine/instagram-scraper",
+      "title": "Instagram Scraper",
+      "pricing": {
+        "effectiveAt": "2026-12-17T01:11:02.000Z",
+        "events": {
+          "apify-default-dataset-item": {
+            "title": "Result",
+            "usd": {
+              "FREE": 0.00012,
+              "BRONZE": 0.00012,
+              "SILVER": 0.0001,
+              "GOLD": 0.00009
+            }
+          }
+        }
+      },
+      "runs30": {
+        "total": 567,
+        "succeeded": 559
+      }
+    },
+    "deepmine/instagram-reels-search": {
+      "id": "deepmine/instagram-reels-search",
+      "title": "Instagram Reels Search",
+      "pricing": {
+        "effectiveAt": "2026-12-13T17:38:57.000Z",
+        "events": {
+          "apify-default-dataset-item": {
+            "title": "Reel",
+            "usd": {
+              "FREE": 0.00065,
+              "BRONZE": 0.00065,
+              "SILVER": 0.00055,
+              "GOLD": 0.00049
+            }
+          }
+        }
+      },
+      "runs30": {
+        "total": 42224,
+        "succeeded": 40626
+      }
+    },
+    "deepmine/instagram-hashtag-scraper": {
+      "id": "deepmine/instagram-hashtag-scraper",
+      "title": "Instagram Hashtag Scraper",
+      "pricing": {
+        "effectiveAt": "2026-12-17T01:11:07.000Z",
+        "events": {
+          "apify-default-dataset-item": {
+            "title": "Saved result",
+            "usd": {
+              "FREE": 0.00042,
+              "BRONZE": 0.00042,
+              "SILVER": 0.00036,
+              "GOLD": 0.00029
+            }
+          }
+        }
+      },
+      "runs30": {
+        "total": 70,
+        "succeeded": 65
+      }
+    },
+    "deepmine/meta-ad-library": {
+      "id": "deepmine/meta-ad-library",
+      "title": "Facebook (Meta) Ads Library Scraper",
+      "pricing": {
+        "effectiveAt": "2026-12-13T17:39:13.000Z",
+        "events": {
+          "apify-default-dataset-item": {
+            "title": "Ad",
+            "usd": {
+              "FREE": 0.00013,
+              "BRONZE": 0.00013,
+              "SILVER": 0.00011,
+              "GOLD": 0.0001
+            }
+          }
+        }
+      },
+      "runs30": {
+        "total": 6810,
+        "succeeded": 6625
+      }
+    },
+    "deepmine/reddit-scraper": {
+      "id": "deepmine/reddit-scraper",
+      "title": "Reddit Scraper",
+      "pricing": {
+        "effectiveAt": "2026-12-13T17:39:05.000Z",
+        "events": {
+          "apify-default-dataset-item": {
+            "title": "Result",
+            "usd": {
+              "BRONZE": 0.00007,
+              "FREE": 0.00007,
+              "GOLD": 0.00005,
+              "SILVER": 0.00006
+            }
+          }
+        }
+      },
+      "runs30": {
+        "total": 4606,
+        "succeeded": 4593
+      }
+    },
+    "deepmine/threads-scraper": {
+      "id": "deepmine/threads-scraper",
+      "title": "Threads Scraper",
+      "pricing": {
+        "effectiveAt": "2026-12-13T17:39:22.000Z",
+        "events": {
+          "apify-default-dataset-item": {
+            "title": "Result",
+            "usd": {
+              "FREE": 0.00049,
+              "BRONZE": 0.00049,
+              "SILVER": 0.00042,
+              "GOLD": 0.00035
+            }
+          }
+        }
+      },
+      "runs30": {
+        "total": 3214,
+        "succeeded": 3153
+      }
+    },
+    "deepmine/amazon-scraper": {
+      "id": "deepmine/amazon-scraper",
+      "title": "Amazon Scraper",
+      "pricing": {
+        "effectiveAt": "2026-12-17T01:11:55.000Z",
+        "events": {
+          "apify-default-dataset-item": {
+            "title": "Product",
+            "usd": {
+              "FREE": 0.00025,
+              "BRONZE": 0.00025,
+              "SILVER": 0.00022,
+              "GOLD": 0.00019
+            }
+          }
+        }
+      },
+      "runs30": {
+        "total": 21,
+        "succeeded": 20
+      }
+    },
+    "compass/crawler-google-places": {
+      "id": "compass/crawler-google-places",
+      "title": "Google Maps Scraper",
+      "pricing": {
+        "effectiveAt": "2026-06-30T13:23:33.247Z",
+        "events": {
+          "place-scraped": {
+            "title": "Scraped place",
+            "usd": {
+              "FREE": 0.004,
+              "BRONZE": 0.003,
+              "SILVER": 0.002,
+              "GOLD": 0.0015
+            }
+          },
+          "filter-applied": {
+            "title": "Add-on: Filter applied",
+            "usd": {
+              "FREE": 0.001,
+              "BRONZE": 0.001,
+              "SILVER": 0.00075,
+              "GOLD": 0.000525
+            }
+          },
+          "place-details-scraped": {
+            "title": "Add-on: Additional place details scraped",
+            "usd": {
+              "FREE": 0.002,
+              "BRONZE": 0.002,
+              "SILVER": 0.0015,
+              "GOLD": 0.00105
+            }
+          },
+          "contact-details-scraped": {
+            "title": "Add-on: Company contacts enrichment",
+            "usd": {
+              "FREE": 0.002,
+              "BRONZE": 0.002,
+              "SILVER": 0.0015,
+              "GOLD": 0.00105
+            }
+          },
+          "lead-scraped": {
+            "title": "Add-on: Business leads enrichment",
+            "usd": {
+              "FREE": 0.1,
+              "BRONZE": 0.005,
+              "SILVER": 0.005,
+              "GOLD": 0.004
+            }
+          },
+          "lead-email-verified": {
+            "title": "Add-on: Email verification",
+            "usd": {
+              "FREE": 0.1,
+              "BRONZE": 0.004,
+              "SILVER": 0.003,
+              "GOLD": 0.002
+            }
+          },
+          "social-profile-scraped": {
+            "title": "Add-on: Social media profile enrichment",
+            "usd": {
+              "FREE": 0.1,
+              "BRONZE": 0.008,
+              "SILVER": 0.007,
+              "GOLD": 0.006
+            }
+          },
+          "review-scraped": {
+            "title": "Add-on: Review scraped",
+            "usd": {
+              "FREE": 0.0005,
+              "BRONZE": 0.0005,
+              "SILVER": 0.00037,
+              "GOLD": 0.00026
+            }
+          },
+          "image-scraped": {
+            "title": "Add-on: Image scraped",
+            "usd": {
+              "FREE": 0.0005,
+              "BRONZE": 0.0005,
+              "SILVER": 0.00037,
+              "GOLD": 0.00026
+            }
+          },
+          "competitor-analyzed": {
+            "title": "Single Competitor AI Analysis",
+            "usd": {
+              "FREE": 0.025,
+              "BRONZE": 0.02,
+              "SILVER": 0.018,
+              "GOLD": 0.016
+            }
+          },
+          "apify-actor-start": {
+            "title": "Actor Start",
+            "usd": 0.00005
+          }
+        }
+      },
+      "runs30": {
+        "total": 3732716,
+        "succeeded": 3610008
+      }
+    },
+    "clockworks/tiktok-scraper": {
+      "id": "clockworks/tiktok-scraper",
+      "title": "TikTok Scraper",
+      "pricing": {
+        "effectiveAt": "2026-08-18T07:19:07.761Z",
+        "events": {
+          "result": {
+            "title": "Result",
+            "usd": {
+              "FREE": 0.0037,
+              "BRONZE": 0.003,
+              "SILVER": 0.0023,
+              "GOLD": 0.0017
+            }
+          },
+          "filter-applied": {
+            "title": "Add-on: Date filter",
+            "usd": {
+              "FREE": 0.0013,
+              "BRONZE": 0.001,
+              "SILVER": 0.0008,
+              "GOLD": 0.0006
+            }
+          },
+          "popularity-filter-applied": {
+            "title": "Add-on: Popularity filter",
+            "usd": {
+              "FREE": 0.0013,
+              "BRONZE": 0.001,
+              "SILVER": 0.0008,
+              "GOLD": 0.0006
+            }
+          },
+          "follower-dataset-item": {
+            "title": "Add-on: Follower / Following",
+            "usd": {
+              "FREE": 0.004,
+              "BRONZE": 0.003,
+              "SILVER": 0.002,
+              "GOLD": 0.0015
+            }
+          },
+          "mobile-filter-sorting-applied": {
+            "title": "Add-on: Search video sorting",
+            "usd": {
+              "FREE": 0.0013,
+              "BRONZE": 0.001,
+              "SILVER": 0.0008,
+              "GOLD": 0.0006
+            }
+          },
+          "video-download": {
+            "title": "Add-on: video download",
+            "usd": {
+              "FREE": 0.0013,
+              "BRONZE": 0.001,
+              "SILVER": 0.0008,
+              "GOLD": 0.0006
+            }
+          },
+          "comment-dataset-item": {
+            "title": "Add-on: Comment",
+            "usd": {
+              "FREE": 0.00125,
+              "BRONZE": 0.001,
+              "SILVER": 0.00075,
+              "GOLD": 0.0005
+            }
+          },
+          "scrape-as-in-country": {
+            "title": "Add-on: Scrape as in country",
+            "usd": {
+              "FREE": 0.0013,
+              "BRONZE": 0.001,
+              "SILVER": 0.0008,
+              "GOLD": 0.0006
+            }
+          },
+          "transcription-minute": {
+            "title": "Add-on: Transcript",
+            "usd": {
+              "FREE": 0.048,
+              "BRONZE": 0.041,
+              "SILVER": 0.034,
+              "GOLD": 0.027
+            }
+          },
+          "ai-video-description": {
+            "title": "Add-on: AI Description",
+            "usd": {
+              "FREE": 0.0013,
+              "BRONZE": 0.001,
+              "SILVER": 0.0008,
+              "GOLD": 0.0006
+            }
+          },
+          "ai-video-summary": {
+            "title": "Add-on: AI Summary",
+            "usd": {
+              "FREE": 0.0013,
+              "BRONZE": 0.001,
+              "SILVER": 0.0008,
+              "GOLD": 0.0006
+            }
+          },
+          "actor-start": {
+            "title": "Actor start",
+            "usd": {
+              "FREE": 0.001,
+              "BRONZE": 0.001,
+              "SILVER": 0.001,
+              "GOLD": 0.001
+            }
+          }
+        }
+      },
+      "runs30": {
+        "total": 6240728,
+        "succeeded": 6056327
+      }
+    },
+    "streamers/youtube-scraper": {
+      "id": "streamers/youtube-scraper",
+      "title": "YouTube Scraper",
+      "pricing": {
+        "effectiveAt": "2026-09-02T13:52:04.236Z",
+        "events": {
+          "result": {
+            "title": "Video",
+            "usd": {
+              "FREE": 0.004,
+              "BRONZE": 0.003,
+              "SILVER": 0.0026,
+              "GOLD": 0.0024
+            }
+          },
+          "date-filter": {
+            "title": "Add-on: Date range for channels",
+            "usd": {
+              "FREE": 0.0013,
+              "BRONZE": 0.001,
+              "SILVER": 0.0008,
+              "GOLD": 0.0006
+            }
+          },
+          "ai-video-description": {
+            "title": "Add-on: AI description",
+            "usd": {
+              "FREE": 0.015,
+              "BRONZE": 0.01,
+              "SILVER": 0.0085,
+              "GOLD": 0.007
+            }
+          },
+          "ai-video-summary": {
+            "title": "Add-on: AI summary",
+            "usd": {
+              "FREE": 0.015,
+              "BRONZE": 0.01,
+              "SILVER": 0.0085,
+              "GOLD": 0.007
+            }
+          },
+          "transcribeMinute": {
+            "title": "Add-on: Transcript minute",
+            "usd": {
+              "FREE": 0.048,
+              "BRONZE": 0.041,
+              "SILVER": 0.033,
+              "GOLD": 0.027
+            }
+          }
+        }
+      },
+      "runs30": {
+        "total": 2638340,
+        "succeeded": 2605021
+      }
+    },
+    "curious_coder/linkedin-jobs-scraper": {
+      "id": "curious_coder/linkedin-jobs-scraper",
+      "title": "Linkedin Jobs Scraper",
+      "pricing": {
+        "effectiveAt": "2026-08-14T03:25:44.416Z",
+        "events": {
+          "apify-default-dataset-item": {
+            "title": "result",
+            "usd": {
+              "FREE": 0.002,
+              "BRONZE": 0.001,
+              "SILVER": 0.001,
+              "GOLD": 0.001
+            }
+          },
+          "apify-actor-start": {
+            "title": "Actor Start",
+            "usd": 0.00005
+          }
+        }
+      },
+      "runs30": {
+        "total": 463984,
+        "succeeded": 456359
+      }
+    }
+  },
+  "inputs": {
+    "google-maps-scraper": [
+      "includeRagMarkdown",
+      "scrapeContacts"
+    ],
+    "tiktok-scraper": [
+      "includeRagMarkdown",
+      "fields",
+      "proxyCountryCode"
+    ],
+    "tiktok-search-api": [
+      "includeRagMarkdown"
+    ],
+    "youtube-scraper": [
+      "outputFormat",
+      "fastMode"
+    ],
+    "reddit-scraper": [
+      "outputFormat"
+    ],
+    "linkedin-jobs-search": [
+      "minSalary",
+      "maxTotalResults"
+    ]
+  }
+}

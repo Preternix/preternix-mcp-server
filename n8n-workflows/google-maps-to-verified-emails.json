@@ -1,0 +1,310 @@
+{
+  "name": "Google Maps to Verified Emails",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "37e75e1b-d14a-46de-8ad1-a375af10995a",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"search\": \"coffee shops\",\n  \"location\": \"Austin, TX, USA\",\n  \"maxPlaces\": 10\n}",
+        "options": {}
+      },
+      "id": "c3c393e9-00c9-4a29-8206-cc7191f4d159",
+      "name": "Run Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ],
+      "notes": "Edit the values here before running. Each Apify step uses your Apify account.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/tCSAxbHnQ5BBxJOFK/run-sync-get-dataset-items?build=latest&memory=512&timeout=120&maxTotalChargeUsd=1",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ searchStringsArray: [$json.search], locationQuery: $json.location, maxCrawledPlacesPerSearch: $json.maxPlaces, website: \"withWebsite\", scrapeContacts: false }) }}",
+        "options": {
+          "timeout": 130000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "7e8e5ecf-b475-4706-8038-3903952842f1",
+      "name": "Search Google Maps",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "notes": "Runs deepmine/google-maps-scraper on Apify. Select an HTTP Header Auth credential with Authorization set to Bearer followed by your Apify token.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function rows(value) {\n  if (!Array.isArray(value)) throw new Error('Apify did not return a dataset array');\n  return value.filter(row => row && typeof row === 'object' && !Array.isArray(row));\n}\nfunction host(value) {\n  const text = typeof value === 'string' ? value.trim() : '';\n  const match = text.match(/^(?:https?:\\/\\/)?([a-z0-9.-]+)(?::\\d+)?(?:[/?#]|$)/i);\n  return match && match[1].includes('.') ? match[1].toLowerCase().replace(/^www\\./, '') : '';\n}\nconst sites = {};\nfor (const row of rows($input.first().json.body)) {\n  const website = row.website;\n  const domain = host(website);\n  if (domain && Object.keys(sites).length < 25 && !Object.hasOwn(sites, domain)) {\n    sites[domain] = { name: row.title ?? '', website, domain, placeId: row.placeId ?? '' };\n  }\n}\nconst startUrls = Object.values(sites).map(site => site.website);\nreturn startUrls.length ? [{ json: { startUrls, sites } }] : [];"
+      },
+      "id": "849e68ba-77ed-4eb6-82f8-d86f70932f4c",
+      "name": "Collect Websites",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/xuOQLyE0EpzsFnXdO/run-sync-get-dataset-items?build=latest&memory=512&timeout=120&maxTotalChargeUsd=1",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ startUrls: $json.startUrls, maxPagesPerSite: 3, includeSocials: false }) }}",
+        "options": {
+          "timeout": 130000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "b9242dc1-d69f-4f89-866e-2a7889adff8a",
+      "name": "Extract Website Contacts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        0
+      ],
+      "notes": "Runs deepmine/website-contact-scraper on Apify. Select an HTTP Header Auth credential with Authorization set to Bearer followed by your Apify token.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function rows(value) {\n  if (!Array.isArray(value)) throw new Error('Apify did not return a dataset array');\n  return value.filter(row => row && typeof row === 'object' && !Array.isArray(row));\n}\nfunction host(value) {\n  const text = typeof value === 'string' ? value.trim() : '';\n  const match = text.match(/^(?:https?:\\/\\/)?([a-z0-9.-]+)(?::\\d+)?(?:[/?#]|$)/i);\n  return match && match[1].includes('.') ? match[1].toLowerCase().replace(/^www\\./, '') : '';\n}\nconst sites = $('Collect Websites').first().json.sites;\nconst matches = [];\nconst seen = new Set();\nfor (const row of rows($input.first().json.body)) {\n  const site = [row.input, row.domain, row.url].map(value => sites[host(value)]).find(Boolean);\n  if (!site || !Array.isArray(row.emails)) continue;\n  for (const value of row.emails) {\n    const email = typeof value === 'string' ? value.trim().toLowerCase() : '';\n    const key = site.domain + ':' + email;\n    if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email) || seen.has(key)) continue;\n    seen.add(key);\n    matches.push({ ...site, email });\n  }\n}\nconst emails = [...new Set(matches.map(match => match.email))].slice(0, 50);\nreturn emails.length ? [{ json: { emails, matches: matches.filter(match => emails.includes(match.email)) } }] : [];"
+      },
+      "id": "357eb223-e49e-45c3-8a88-37be21ef3b01",
+      "name": "Collect Emails",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/57gcWiWYADBqIFIja/run-sync-get-dataset-items?build=latest&memory=512&timeout=120&maxTotalChargeUsd=1",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ emails: $json.emails, checkSmtp: true }) }}",
+        "options": {
+          "timeout": 130000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "dd7ae000-ac70-4896-80cd-2809b9ee81d1",
+      "name": "Verify Email Addresses",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1440,
+        0
+      ],
+      "notes": "Runs deepmine/email-verifier on Apify. Select an HTTP Header Auth credential with Authorization set to Bearer followed by your Apify token.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function rows(value) {\n  if (!Array.isArray(value)) throw new Error('Apify did not return a dataset array');\n  return value.filter(row => row && typeof row === 'object' && !Array.isArray(row));\n}\nconst matches = $('Collect Emails').first().json.matches;\nconst verified = new Map(rows($input.first().json.body).flatMap(row =>\n  [row.email, row.normalizedEmail].filter(value => typeof value === 'string').map(value => [value.trim().toLowerCase(), row])));\nreturn matches.flatMap(match => {\n  const result = verified.get(match.email);\n  if (!result || result.status !== 'valid') return [];\n  return [{ json: { business: match.name, placeId: match.placeId, website: match.website, domain: match.domain,\n    email: result.normalizedEmail || match.email, status: result.status ?? '', score: result.score ?? '', reason: result.reason ?? '' } }];\n});"
+      },
+      "id": "36ec078e-c6bd-4ab2-81ee-39b97f5a932a",
+      "name": "Join Verification Results",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1680,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "a9346cc9-725d-466c-89c4-4044006bd5f8",
+      "name": "Append to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1920,
+        0
+      ],
+      "notes": "Select a Sheets credential, a spreadsheet, and a tab. Put these headers in row 1: business, placeId, website, domain, email, status, score, reason.",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Settings": {
+      "main": [
+        [
+          {
+            "node": "Search Google Maps",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Google Maps": {
+      "main": [
+        [
+          {
+            "node": "Collect Websites",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect Websites": {
+      "main": [
+        [
+          {
+            "node": "Extract Website Contacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Website Contacts": {
+      "main": [
+        [
+          {
+            "node": "Collect Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect Emails": {
+      "main": [
+        [
+          {
+            "node": "Verify Email Addresses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Email Addresses": {
+      "main": [
+        [
+          {
+            "node": "Join Verification Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Join Verification Results": {
+      "main": [
+        [
+          {
+            "node": "Append to Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

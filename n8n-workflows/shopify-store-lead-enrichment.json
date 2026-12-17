@@ -1,0 +1,265 @@
+{
+  "name": "Shopify Store Lead Enrichment",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "2c44cc5a-ad2a-4a97-881a-e854f3f3485b",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"keywords\": [\n    \"specialty coffee\"\n  ],\n  \"country\": \"US\",\n  \"maxStores\": 10\n}",
+        "options": {}
+      },
+      "id": "531e439c-a247-4cd5-8dbd-90fc5fbdff4d",
+      "name": "Run Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ],
+      "notes": "Edit the values here before running. Each Apify step uses your Apify account.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/2o529rhsJUVLcUN7p/run-sync-get-dataset-items?build=latest&memory=512&timeout=120&maxTotalChargeUsd=1",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ mode: \"discovery\", keywords: $json.keywords, country: $json.country, maxStores: $json.maxStores, onlyShopify: true }) }}",
+        "options": {
+          "timeout": 130000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "28c8cffd-8416-4eec-8b35-0d9fd6a3557d",
+      "name": "Discover Shopify Stores",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "notes": "Runs deepmine/shopify-store-leads on Apify. Select an HTTP Header Auth credential with Authorization set to Bearer followed by your Apify token.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function rows(value) {\n  if (!Array.isArray(value)) throw new Error('Apify did not return a dataset array');\n  return value.filter(row => row && typeof row === 'object' && !Array.isArray(row));\n}\nfunction host(value) {\n  const text = typeof value === 'string' ? value.trim() : '';\n  const match = text.match(/^(?:https?:\\/\\/)?([a-z0-9.-]+)(?::\\d+)?(?:[/?#]|$)/i);\n  return match && match[1].includes('.') ? match[1].toLowerCase().replace(/^www\\./, '') : '';\n}\nconst sites = {};\nfor (const row of rows($input.first().json.body)) {\n  const website = row.url || row.domain;\n  const domain = host(website);\n  if (domain && Object.keys(sites).length < 25 && !Object.hasOwn(sites, domain)) {\n    sites[domain] = { name: row.name ?? '', website, domain };\n  }\n}\nconst startUrls = Object.values(sites).map(site => site.website);\nreturn startUrls.length ? [{ json: { startUrls, sites } }] : [];"
+      },
+      "id": "4864a2c0-120d-4ef3-8159-f27e7bb7e41c",
+      "name": "Collect Websites",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/xuOQLyE0EpzsFnXdO/run-sync-get-dataset-items?build=latest&memory=512&timeout=120&maxTotalChargeUsd=1",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ startUrls: $json.startUrls, maxPagesPerSite: 3, includeSocials: false }) }}",
+        "options": {
+          "timeout": 130000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "ee56edf9-e168-4fcb-8352-de393f1a4150",
+      "name": "Extract Website Contacts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        0
+      ],
+      "notes": "Runs deepmine/website-contact-scraper on Apify. Select an HTTP Header Auth credential with Authorization set to Bearer followed by your Apify token.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function rows(value) {\n  if (!Array.isArray(value)) throw new Error('Apify did not return a dataset array');\n  return value.filter(row => row && typeof row === 'object' && !Array.isArray(row));\n}\nfunction host(value) {\n  const text = typeof value === 'string' ? value.trim() : '';\n  const match = text.match(/^(?:https?:\\/\\/)?([a-z0-9.-]+)(?::\\d+)?(?:[/?#]|$)/i);\n  return match && match[1].includes('.') ? match[1].toLowerCase().replace(/^www\\./, '') : '';\n}\nconst sites = $('Collect Websites').first().json.sites;\nconst matches = [];\nconst seen = new Set();\nfor (const row of rows($input.first().json.body)) {\n  const site = [row.input, row.domain, row.url].map(value => sites[host(value)]).find(Boolean);\n  if (!site || !Array.isArray(row.emails)) continue;\n  for (const value of row.emails) {\n    const email = typeof value === 'string' ? value.trim().toLowerCase() : '';\n    const key = site.domain + ':' + email;\n    if (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email) || seen.has(key)) continue;\n    seen.add(key);\n    matches.push({ ...site, email });\n  }\n}\nconst emails = [...new Set(matches.map(match => match.email))].slice(0, 50);\nreturn emails.length ? [{ json: { emails, matches: matches.filter(match => emails.includes(match.email)) } }] : [];"
+      },
+      "id": "07d13e40-a125-4860-801e-be0bf53ccf32",
+      "name": "Collect Emails",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1200,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/57gcWiWYADBqIFIja/run-sync-get-dataset-items?build=latest&memory=512&timeout=120&maxTotalChargeUsd=1",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ emails: $json.emails, checkSmtp: true }) }}",
+        "options": {
+          "timeout": 130000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "79e15da6-3014-4e3c-8a6f-2d07c4463080",
+      "name": "Verify Email Addresses",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1440,
+        0
+      ],
+      "notes": "Runs deepmine/email-verifier on Apify. Select an HTTP Header Auth credential with Authorization set to Bearer followed by your Apify token.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function rows(value) {\n  if (!Array.isArray(value)) throw new Error('Apify did not return a dataset array');\n  return value.filter(row => row && typeof row === 'object' && !Array.isArray(row));\n}\nconst matches = $('Collect Emails').first().json.matches;\nconst verified = new Map(rows($input.first().json.body).flatMap(row =>\n  [row.email, row.normalizedEmail].filter(value => typeof value === 'string').map(value => [value.trim().toLowerCase(), row])));\nreturn matches.flatMap(match => {\n  const result = verified.get(match.email);\n  if (!result) return [];\n  return [{ json: { store: match.name, website: match.website, domain: match.domain,\n    email: result.normalizedEmail || match.email, status: result.status ?? '', score: result.score ?? '', reason: result.reason ?? '' } }];\n});"
+      },
+      "id": "89fdeddb-a8cc-49c4-86ff-810fa1246f24",
+      "name": "Join Verification Results",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1680,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Settings": {
+      "main": [
+        [
+          {
+            "node": "Discover Shopify Stores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Discover Shopify Stores": {
+      "main": [
+        [
+          {
+            "node": "Collect Websites",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect Websites": {
+      "main": [
+        [
+          {
+            "node": "Extract Website Contacts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Website Contacts": {
+      "main": [
+        [
+          {
+            "node": "Collect Emails",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Collect Emails": {
+      "main": [
+        [
+          {
+            "node": "Verify Email Addresses",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Email Addresses": {
+      "main": [
+        [
+          {
+            "node": "Join Verification Results",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

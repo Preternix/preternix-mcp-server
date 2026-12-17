@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.*
+*.tgz
+*.log
+.n8n/
+
+# Private release material
+/distribution-pack/

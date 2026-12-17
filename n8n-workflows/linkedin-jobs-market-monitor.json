@@ -1,0 +1,163 @@
+{
+  "name": "LinkedIn Jobs Market Monitor",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "4dc64a0d-847d-4c76-858d-749b6311014b",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"keywords\": \"data engineer\",\n  \"location\": \"United States\",\n  \"maxResults\": 20\n}",
+        "options": {}
+      },
+      "id": "5284ca06-9cde-4f58-8e3e-82a8bc00e21f",
+      "name": "Run Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        0
+      ],
+      "notes": "Edit the values here before running. Each Apify step uses your Apify account.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/0IXbIKrdAJaQ1rQVM/run-sync-get-dataset-items?build=latest&memory=512&timeout=120&maxTotalChargeUsd=1",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ keywords: $json.keywords, location: $json.location, postedWithin: \"past24Hours\", sortBy: \"newest\", maxResults: $json.maxResults, includeDetails: false }) }}",
+        "options": {
+          "timeout": 130000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "f3d09c8f-9071-4b3d-849a-9b00f34800be",
+      "name": "Search LinkedIn Jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ],
+      "notes": "Runs deepmine/linkedin-jobs-search on Apify. Select an HTTP Header Auth credential with Authorization set to Bearer followed by your Apify token.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "function rows(value) {\n  if (!Array.isArray(value)) throw new Error('Apify did not return a dataset array');\n  return value.filter(row => row && typeof row === 'object' && !Array.isArray(row));\n}\nconst safe = value => String(value ?? '').replace(/\\s+/g, ' ').slice(0, 180).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst lines = [];\nconst seen = new Set();\nfor (const row of rows($input.first().json.body)) {\n  if (!(row.title)) continue;\n  const url = row.jobUrl;\n  if (typeof url !== 'string' || !/^https:\\/\\/(?:[a-z0-9-]+\\.)*linkedin\\.com\\//i.test(url) || seen.has(url)) continue;\n  seen.add(url);\n  lines.push('• ' + [row.title, row.company, row.location].map(safe).filter(Boolean).join(' · ') + ' ' + safe(url));\n  if (lines.length >= 10) break;\n}\nreturn lines.length ? [{ json: { text: \"LinkedIn: recent jobs\" + '\\n' + lines.join('\\n') } }] : [];"
+      },
+      "id": "8c4e2e58-674d-4b57-8d73-c1d7595456fe",
+      "name": "Format Slack Digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "authentication": "accessToken",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "",
+          "mode": "list"
+        },
+        "messageType": "text",
+        "text": "={{ $json.text }}",
+        "otherOptions": {
+          "unfurl_links": false,
+          "unfurl_media": false
+        }
+      },
+      "id": "ad993040-53c3-445a-85f3-bb1abb765ee1",
+      "name": "Send to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.4,
+      "position": [
+        960,
+        0
+      ],
+      "notes": "Select a Slack credential and a channel that your bot can post to.",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Settings": {
+      "main": [
+        [
+          {
+            "node": "Search LinkedIn Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search LinkedIn Jobs": {
+      "main": [
+        [
+          {
+            "node": "Format Slack Digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Slack Digest": {
+      "main": [
+        [
+          {
+            "node": "Send to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

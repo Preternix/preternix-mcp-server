@@ -23,8 +23,9 @@ import packageInfo from '../package.json' with { type: 'json' };
 import registry from '../server.json' with { type: 'json' };
 
 const ROSTER = [
-  'google_maps_search', 'google_search', 'instagram_reels_search', 'instagram_scrape', 'tiktok_search', 'tiktok_scrape',
-  'youtube_scrape', 'youtube_transcripts', 'reddit_search', 'linkedin_jobs_search', 'meta_ads_search', 'amazon_products',
+  'google_maps_search', 'google_search', 'instagram_reels_search', 'instagram_scrape', 'instagram_profiles', 'instagram_related_profiles',
+  'tiktok_search', 'tiktok_scrape', 'tiktok_comments', 'youtube_scrape', 'youtube_transcripts', 'reddit_search', 'reddit_comments',
+  'subreddit_posts', 'linkedin_jobs_search', 'google_jobs_search', 'job_boards_search', 'meta_ads_search', 'facebook_comments', 'amazon_products',
 ];
 const COMMON = ['limit', 'fields', 'includeRaw', 'extraInput'];
 const client = () => new Client({ name: 'local-check', version: '0.0.0' });
@@ -57,11 +58,11 @@ const errorText = (result) => {
   return result.content[0].text;
 };
 
-test('tools/list matches the README and stays within 13,500 bytes', async (t) => {
+test('tools/list matches the README and stays within 22,500 bytes', async (t) => {
   const { mcp } = await recorder(t);
   const listed = await mcp.listTools();
   const bytes = Buffer.byteLength(JSON.stringify(listed));
-  assert.ok(bytes <= 13_500, `tools/list is ${bytes} bytes`);
+  assert.ok(bytes <= 22_500, `tools/list is ${bytes} bytes`);
   const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
   assert.ok(readme.includes(`${bytes.toLocaleString('en-US')} bytes`));
   assert.deepEqual(listed.tools.map((tool) => tool.name), ROSTER);
@@ -180,6 +181,26 @@ test('curated arguments map to the native Actor input', async (t) => {
       { searchQueries: ['protein'], advertisers: ['@nike'], country: 'US', activeStatus: 'all', maxAdsPerQuery: 5 }],
     ['amazon_products', { query: 'usb c cable', asins: ['B0DCH8VDXF', 'B0000000AA'], marketplace: 'amazon.de' },
       { keywords: ['usb c cable'], asins: ['B0DCH8VDXF', 'B0000000AA'], domain: 'www.amazon.de', maxItemsPerStartUrl: 8 }],
+    ['instagram_profiles', { usernames: ['@nasa', ' natgeo '], includeAbout: true, limit: 2 },
+      { usernames: ['nasa', 'natgeo'], maxResults: 2, includeAboutSection: true }],
+    ['instagram_related_profiles', { usernames: ['@lilylifts', 'gymshark'], minFollowers: 1000, maxFollowers: 50000, limit: 9 },
+      { usernames: ['lilylifts', 'gymshark'], maxResultsPerProfile: 4, maxResults: 9, minFollowers: 1000, maxFollowers: 50000 }],
+    ['tiktok_comments', { urls: ['7655004069190192398', 'https://www.tiktok.com/@a/video/1'], includeReplies: true, limit: 6 },
+      { videos: ['7655004069190192398', 'https://www.tiktok.com/@a/video/1'], maxCommentsPerVideo: 3, includeReplies: true, maxItems: 6 }],
+    ['reddit_comments', { urls: ['https://www.reddit.com/r/a/comments/1/'], sort: 'newest' },
+      { startUrls: [{ url: 'https://www.reddit.com/r/a/comments/1/' }], maxCommentsPerPost: 10, maxResults: 10, commentSort: 'new' }],
+    ['reddit_comments', { urls: ['https://www.reddit.com/r/a/comments/1/'], sort: 'relevance', limit: 5 },
+      { startUrls: [{ url: 'https://www.reddit.com/r/a/comments/1/' }], maxCommentsPerPost: 5, maxResults: 5, commentSort: 'confidence' }],
+    ['subreddit_posts', { subreddits: ['r/startups', 'SaaS'], sort: 'newest', period: 'day', limit: 8 },
+      { subreddits: ['r/startups', 'SaaS'], sort: 'new', time: 'day', maxItemsPerSource: 4, maxResults: 8 }],
+    ['google_jobs_search', { query: 'nurse', location: 'Austin, TX', period: 'day', remoteOnly: true },
+      { queries: ['nurse'], location: 'Austin, TX', datePosted: 'today', remoteOnly: true, maxResultsPerQuery: 10, maxResults: 10 }],
+    ['job_boards_search', { location: 'Berlin', period: 'week' },
+      { location: 'Berlin', boards: ['all'], datePosted: '7d', maxResults: 10 }],
+    ['job_boards_search', { query: 'designer', boards: 'major', period: 'all', remoteOnly: true, limit: 20 },
+      { keywords: ['designer'], boards: ['major'], datePosted: 'any', remoteOnly: true, maxResults: 20 }],
+    ['facebook_comments', { urls: ['https://www.facebook.com/a/posts/1', 'https://www.facebook.com/reel/2'], postedAfter: '7 days', includeReplies: false, limit: 7 },
+      { startUrls: [{ url: 'https://www.facebook.com/a/posts/1' }, { url: 'https://www.facebook.com/reel/2' }], resultsLimit: 3, onlyCommentsNewerThan: '7 days', includeNestedComments: false }],
   ];
   for (const [name, args, expected] of cases) {
     const result = await mcp.callTool({ name, arguments: args });
@@ -195,12 +216,17 @@ test('per-input splits never bill more rows than the dataset read returns', () =
     youtube_transcripts: (input) => input.maxVideos * ((input.searchQueries ?? []).length + (input.urls ?? []).length),
     meta_ads_search: (input) => input.maxAdsPerQuery * ((input.searchQueries ?? []).length + (input.advertisers ?? []).length),
     amazon_products: (input) => input.maxItemsPerStartUrl * ((input.keywords ?? []).length + (input.categoryOrProductUrls ?? []).length) + (input.asins ?? []).length,
+    instagram_related_profiles: (input) => Math.min(input.maxResults, input.maxResultsPerProfile * input.usernames.length),
+    tiktok_comments: (input) => Math.min(input.maxItems, input.maxCommentsPerVideo * input.videos.length),
+    reddit_comments: (input) => Math.min(input.maxResults, input.maxCommentsPerPost * input.startUrls.length),
+    subreddit_posts: (input) => Math.min(input.maxResults, input.maxItemsPerSource * input.subreddits.length),
+    facebook_comments: (input) => input.resultsLimit * input.startUrls.length,
   };
   for (const spec of catalog.filter((tool) => split[tool.name])) {
     const extra = [{ ...spec.example, limit: 1 }, ...coverage(spec)];
     for (const args of extra) {
       for (const limit of [1, 3, 7, spec.limit.max]) {
-        const sources = [...(args.targets ?? []), ...(args.urls ?? []), ...(args.asins ?? []), args.query, args.advertiser].filter(Boolean);
+        const sources = [...(args.targets ?? []), ...(args.urls ?? []), ...(args.asins ?? []), ...(args.usernames ?? []), ...(args.subreddits ?? []), args.query, args.advertiser].filter(Boolean);
         if (limit < sources.length) {
           assert.throws(() => spec.build(args, limit), /one result/);
           continue;
@@ -408,7 +434,7 @@ test('an empty page with a saved total still reports charges and keeps fractiona
 test('a missing token gives setup steps instead of an Apify call', async (t) => {
   let calls = 0;
   const mcp = await connect(t, async () => { calls++; return Response.json([]); }, { token: undefined });
-  assert.equal((await mcp.listTools()).tools.length, 12);
+  assert.equal((await mcp.listTools()).tools.length, 20);
   const text = errorText(await mcp.callTool({ name: 'google_search', arguments: { query: 'x' } }));
   assert.match(text, /APIFY_TOKEN is not set\. Add your Apify API token \(https:\/\/console\.apify\.com\/account\/integrations\)/);
   assert.equal(calls, 0);
@@ -455,11 +481,11 @@ test('a run that outlasts the timeout returns a retry hint', async (t) => {
   assert.match(errorText(await mcp.callTool({ name: 'google_search', arguments: { query: 'x' } })), /No result after 5 seconds\. .*raise APIFY_TIMEOUT_SECONDS \(max 240\)/);
 });
 
-test('stdio starts as a CLI without a token and lists all twelve tools', async (t) => {
+test('stdio starts as a CLI without a token and lists all twenty tools', async (t) => {
   const mcp = client();
   t.after(() => mcp.close());
   await mcp.connect(new StdioClientTransport({ command: process.execPath, args: [cli], env: {} }));
-  assert.equal((await mcp.listTools()).tools.length, 12);
+  assert.equal((await mcp.listTools()).tools.length, 20);
   assert.match(errorText(await mcp.callTool({ name: 'google_search', arguments: { query: 'x' } })), /APIFY_TOKEN is not set/);
 });
 
@@ -505,7 +531,7 @@ test('--http starts on localhost with neither MCP_HTTP_TOKEN nor APIFY_TOKEN and
   const mcp = client();
   t.after(() => mcp.close());
   await mcp.connect(new StreamableHTTPClientTransport(new URL(`http://127.0.0.1:${port}/mcp`)));
-  assert.equal((await mcp.listTools()).tools.length, 12);
+  assert.equal((await mcp.listTools()).tools.length, 20);
 });
 
 test('every json code block in README.md parses with JSON.parse', () => {
@@ -559,7 +585,7 @@ test('Streamable HTTP works independently across calls and rejects an invalid Ho
   const mcp = client();
   t.after(() => mcp.close());
   await mcp.connect(new StreamableHTTPClientTransport(base, { requestInit: { headers } }));
-  assert.equal((await mcp.listTools()).tools.length, 12);
+  assert.equal((await mcp.listTools()).tools.length, 20);
   const result = await mcp.callTool({ name: 'google_search', arguments: { query: 'x' } });
   assert.deepEqual(result.structuredContent.items, [{ title: 'Result', url: 'https://example.com' }]);
 });
@@ -569,8 +595,8 @@ test('registry points at the npm release and declares a secret runtime input', (
   assert.equal(registry.name, 'com.preternix/apify-mcp');
   assert.equal(registry.version, packageInfo.version);
   assert.ok(registry.description.length <= 100);
-  assert.match(registry.description, /^Twelve /);
-  assert.match(packageInfo.description, /^Twelve /);
+  assert.match(registry.description, /^Twenty /);
+  assert.match(packageInfo.description, /^Twenty /);
   const release = registry.packages[0];
   assert.equal(release.version, packageInfo.version);
   assert.equal(release.identifier, packageInfo.name);

@@ -219,6 +219,58 @@ export const tools: ToolSpec[] = [
     ],
   },
   {
+    name: 'instagram_profiles',
+    title: 'Instagram Profiles',
+    actor: 'deepmine/instagram-profile-scraper',
+    actorId: '1KZWzXLQKCUEM7zyC',
+    unit: 'profiles',
+    summary: 'Read Instagram profiles with bio, links, followers, engagement rate and reel views. For posts, use instagram_scrape.',
+    params: {
+      usernames: list('Usernames, @handles or profile URLs.', 100),
+      includeAbout: bool('Add join date, country and former usernames.'),
+    },
+    required: ['usernames'],
+    limit: { default: 10, max: 100 },
+    owns: ['usernames', 'maxResults', 'includeAboutSection'],
+    build: (args, limit) => clean({
+      usernames: texts(args.usernames).map((entry) => entry.replace(/^@/, '')),
+      maxResults: limit,
+      includeAboutSection: args.includeAbout,
+    }),
+    fields: () => ['username', 'fullName', 'biography', 'externalUrl', 'businessCategoryName', 'followersCount', 'followsCount', 'postsCount', 'engagementRate', 'reelsMedianViews', 'isVerified', 'contactEmail'],
+    example: { usernames: ['natgeo'], limit: 1 },
+    samples: [{ usernames: ['@nasa', 'https://www.instagram.com/glossier/'], includeAbout: true }],
+  },
+  {
+    name: 'instagram_related_profiles',
+    title: 'Instagram Related Profiles',
+    actor: 'deepmine/instagram-related-profiles',
+    actorId: 'niC7VIZ1k3kvCIDvp',
+    unit: 'profiles',
+    summary: 'Find accounts similar to given Instagram usernames, with followers, engagement and contact email when shown.',
+    params: {
+      usernames: list('Seed usernames, @handles or profile URLs.'),
+      minFollowers: int('Minimum followers.', 0),
+      maxFollowers: int('Maximum followers.', 0),
+    },
+    required: ['usernames'],
+    limit: { default: 10, max: 100 },
+    owns: ['usernames', 'maxResultsPerProfile', 'maxResults', 'minFollowers', 'maxFollowers'],
+    build: (args, limit) => {
+      const usernames = texts(args.usernames).map((entry) => entry.replace(/^@/, ''));
+      return clean({
+        usernames,
+        maxResultsPerProfile: share(limit, usernames.length),
+        maxResults: limit,
+        minFollowers: args.minFollowers,
+        maxFollowers: args.maxFollowers,
+      });
+    },
+    fields: () => ['username', 'fullName', 'seedUsername', 'similarityScore', 'followersCount', 'postsCount', 'engagementRate', 'reelsMedianViews', 'contactEmail', 'externalUrl', 'isVerified'],
+    example: { usernames: ['lilylifts'], limit: 10 },
+    samples: [{ usernames: ['@gymshark', 'https://www.instagram.com/glossier/'], minFollowers: 10000, maxFollowers: 100000 }],
+  },
+  {
     name: 'tiktok_search',
     title: 'TikTok Search',
     actor: 'deepmine/tiktok-search-api',
@@ -279,6 +331,33 @@ export const tools: ToolSpec[] = [
     fields: () => ['url', 'caption', 'creator', 'followers', 'plays', 'likes', 'comments', 'shares', 'postedAt', 'music'],
     example: { targets: ['@duolingo'], postedAfter: '30 days', limit: 5 },
     samples: [{ targets: ['ryanair', '#booktok', 'https://www.tiktok.com/@zachking'] }],
+  },
+  {
+    name: 'tiktok_comments',
+    title: 'TikTok Comments',
+    actor: 'deepmine/tiktok-comments-scraper',
+    actorId: 'ta2wlC3ylMM9Gio8v',
+    unit: 'comments',
+    summary: 'Read comments on TikTok videos with likes, reply counts and commenter names. Replies are optional.',
+    params: {
+      urls: list('TikTok video URLs or video IDs.'),
+      includeReplies: bool('Add replies, each as its own row.'),
+    },
+    required: ['urls'],
+    limit: { default: 10, max: 100 },
+    owns: ['videos', 'maxCommentsPerVideo', 'includeReplies', 'maxItems'],
+    build: (args, limit) => {
+      const videos = texts(args.urls);
+      return clean({
+        videos,
+        maxCommentsPerVideo: share(limit, videos.length),
+        includeReplies: args.includeReplies,
+        maxItems: limit,
+      });
+    },
+    fields: () => ['text', 'commenterUsername', 'likes', 'replies', 'isReply', 'postedAt', 'language', 'commentUrl', 'videoUrl'],
+    example: { urls: ['https://www.tiktok.com/@zachking/video/7655004069190192398'], limit: 10 },
+    samples: [{ urls: ['7655004069190192398', 'https://www.tiktok.com/@ninjakitchen/video/7653941272524115231'], includeReplies: true }],
   },
   {
     name: 'youtube_scrape',
@@ -390,6 +469,62 @@ export const tools: ToolSpec[] = [
     ],
   },
   {
+    name: 'reddit_comments',
+    title: 'Reddit Comments',
+    actor: 'deepmine/reddit-comments-scraper',
+    actorId: 'ahyFINjmc7xFdFeLg',
+    unit: 'results',
+    summary: 'Read full Reddit comment threads from post links, with nested replies, scores and depth. For posts, use reddit_search.',
+    params: {
+      urls: list('Reddit post or comment links.'),
+      sort: choice('Comment order.', ['top', 'newest', 'relevance']),
+    },
+    required: ['urls'],
+    limit: { default: 10, max: 100 },
+    owns: ['startUrls', 'maxCommentsPerPost', 'maxResults', 'commentSort'],
+    build: (args, limit) => {
+      const urls = texts(args.urls);
+      return clean({
+        startUrls: urls.map((url) => ({ url })),
+        maxCommentsPerPost: share(limit, urls.length),
+        maxResults: limit,
+        commentSort: pick({ top: 'top', newest: 'new', relevance: 'confidence' }, args.sort),
+      });
+    },
+    fields: () => ['dataType', 'body', 'username', 'upVotes', 'depth', 'numberOfReplies', 'createdAt', 'postTitle', 'communityName', 'url'],
+    example: { urls: ['https://www.reddit.com/r/technology/comments/1y9zj1m/that_era_is_behind_us_a_top_microsoft_exec_admits/'], sort: 'top', limit: 10 },
+    samples: [{ urls: ['https://www.reddit.com/r/gamedev/comments/1u8gc0p/anyone_else_still_uses_little_to_no_ai_to_code/', 'https://www.reddit.com/r/technology/comments/1wz12j6/retailers_are_pulling_back_from_selfcheckout/'] }],
+  },
+  {
+    name: 'subreddit_posts',
+    title: 'Subreddit Posts',
+    actor: 'deepmine/subreddit-scraper',
+    actorId: 'sh3I1h9R7jsOPPUOt',
+    unit: 'results',
+    summary: 'List posts from one or more subreddits by hot, new, top or rising, with scores and comment counts.',
+    params: {
+      subreddits: list('Subreddit names or links, e.g. r/startups.'),
+      sort: choice('Post order.', ['hot', 'newest', 'top']),
+      period: choice('Window for top.', ['hour', 'day', 'week', 'month', 'year', 'all']),
+    },
+    required: ['subreddits'],
+    limit: { default: 10, max: 100 },
+    owns: ['subreddits', 'sort', 'time', 'maxItemsPerSource', 'maxResults'],
+    build: (args, limit) => {
+      const subreddits = texts(args.subreddits);
+      return clean({
+        subreddits,
+        sort: args.sort === 'newest' ? 'new' : text(args.sort),
+        time: args.period,
+        maxItemsPerSource: share(limit, subreddits.length),
+        maxResults: limit,
+      });
+    },
+    fields: () => ['title', 'body', 'communityName', 'username', 'upVotes', 'commentsCount', 'createdAt', 'url'],
+    example: { subreddits: ['r/startups'], sort: 'top', period: 'week', limit: 10 },
+    samples: [{ subreddits: ['smallbusiness', 'https://www.reddit.com/r/Entrepreneur/'] }],
+  },
+  {
     name: 'linkedin_jobs_search',
     title: 'LinkedIn Jobs Search',
     actor: 'deepmine/linkedin-jobs-search',
@@ -421,6 +556,66 @@ export const tools: ToolSpec[] = [
       { query: 'python', period: 'day' },
       { query: 'python', period: 'month' },
     ],
+  },
+  {
+    name: 'google_jobs_search',
+    title: 'Google Jobs Search',
+    actor: 'deepmine/google-jobs-scraper',
+    actorId: 'VPN5NmiGYyJmwG9Xd',
+    unit: 'jobs',
+    summary: 'Find jobs on Google Jobs with numeric salaries, descriptions and apply links. For LinkedIn only, use linkedin_jobs_search.',
+    params: {
+      query: str('Job title or search phrase.'),
+      location: str('City, region or country, e.g. Austin, TX.'),
+      period: choice('Posting window.', ['day', 'week', 'month', 'all']),
+      remoteOnly: bool('Keep only remote jobs.'),
+    },
+    required: ['query'],
+    limit: { default: 10, max: 100 },
+    owns: ['queries', 'location', 'datePosted', 'remoteOnly', 'maxResultsPerQuery', 'maxResults'],
+    build: (args, limit) => clean({
+      queries: [text(args.query)],
+      location: text(args.location),
+      datePosted: pick({ day: 'today', week: 'week', month: 'month', all: 'any' }, args.period),
+      remoteOnly: args.remoteOnly,
+      maxResultsPerQuery: limit,
+      maxResults: limit,
+    }),
+    fields: () => ['title', 'company', 'location', 'salary', 'scheduleType', 'remote', 'postedAt', 'via', 'shareLink', 'description'],
+    example: { query: 'data analyst', location: 'Austin, TX', limit: 10 },
+    samples: [{ query: 'product designer', period: 'week', remoteOnly: true }],
+  },
+  {
+    name: 'job_boards_search',
+    title: 'Job Boards Search',
+    actor: 'deepmine/all-in-one-job-board-scraper',
+    actorId: '3e5hxoFyQQTjDtR0A',
+    unit: 'jobs',
+    summary: 'Search 12 job boards in one call, LinkedIn, Indeed, Glassdoor and Google Jobs included, with salary and apply link.',
+    params: {
+      query: str('Job title, skill or company.'),
+      location: str('City, region or country, e.g. Berlin.'),
+      boards: choice('All 12 boards, or the 4 major ones.', ['all', 'major'], { default: 'all' }),
+      period: choice('Posting window.', ['day', 'week', 'month', 'all']),
+      remoteOnly: bool('Keep only remote jobs.'),
+    },
+    oneOf: ['query', 'location'],
+    limit: { default: 10, max: 100 },
+    owns: ['keywords', 'location', 'boards', 'datePosted', 'remoteOnly', 'maxResults'],
+    build: (args, limit) => {
+      const query = text(args.query);
+      return clean({
+        keywords: query ? [query] : undefined,
+        location: text(args.location),
+        boards: [String(args.boards ?? 'all')],
+        datePosted: pick({ day: '24h', week: '7d', month: '30d', all: 'any' }, args.period),
+        remoteOnly: args.remoteOnly,
+        maxResults: limit,
+      });
+    },
+    fields: () => ['title', 'company', 'location', 'remote', 'employmentType', 'salary', 'postedAt', 'source', 'jobUrl', 'applyUrl'],
+    example: { query: 'product manager', boards: 'major', remoteOnly: true, limit: 10 },
+    samples: [{ location: 'Berlin', period: 'month' }, { query: 'nurse', location: 'Texas', period: 'day', boards: 'all' }],
   },
   {
     name: 'meta_ads_search',
@@ -456,6 +651,34 @@ export const tools: ToolSpec[] = [
       { query: 'running shoes', advertiser: '@nike', status: 'all' },
       { query: 'crm', status: 'active' },
     ],
+  },
+  {
+    name: 'facebook_comments',
+    title: 'Facebook Comments',
+    actor: 'deepmine/facebook-comments-scraper',
+    actorId: 'zr30S8WDFvgRPbIBF',
+    unit: 'comments',
+    summary: 'Read comments and replies on public Facebook posts and reels with reactions and reply depth.',
+    params: {
+      urls: list('Public Facebook post or reel URLs.'),
+      postedAfter: postedAfter(),
+      includeReplies: bool('Add replies, each as its own row.'),
+    },
+    required: ['urls'],
+    limit: { default: 10, max: 100 },
+    owns: ['startUrls', 'resultsLimit', 'onlyCommentsNewerThan', 'includeNestedComments'],
+    build: (args, limit) => {
+      const urls = texts(args.urls);
+      return clean({
+        startUrls: urls.map((url) => ({ url })),
+        resultsLimit: share(limit, urls.length),
+        onlyCommentsNewerThan: text(args.postedAfter),
+        includeNestedComments: args.includeReplies,
+      });
+    },
+    fields: () => ['text', 'profileName', 'likesCount', 'commentsCount', 'threadingDepth', 'date', 'commentUrl', 'postUrl'],
+    example: { urls: ['https://www.facebook.com/humansofnewyork/posts/pfbid0318QNw3ZPiGiR8HrMaYaGontt6eGV9NrWVLZR4UiPpWnabgQa9BYYrz2KNGfx2fabl'], limit: 10 },
+    samples: [{ urls: ['https://www.facebook.com/humansofnewyork/posts/pfbid0318QNw3ZPiGiR8HrMaYaGontt6eGV9NrWVLZR4UiPpWnabgQa9BYYrz2KNGfx2fabl', 'https://www.facebook.com/nasa/videos/1000000000000000'], postedAfter: '7 days', includeReplies: true }],
   },
   {
     name: 'amazon_products',

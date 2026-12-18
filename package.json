@@ -1,8 +1,8 @@
 {
   "name": "@preternix/apify-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "mcpName": "com.preternix/apify-mcp",
-  "description": "Twelve MCP tools for public web data on Apify, with field selection and a spend cap per call.",
+  "description": "Twenty MCP tools for public web data on Apify, with field selection and a spend cap per call.",
   "keywords": ["mcp", "model-context-protocol", "apify", "preternix", "ai-agents", "scraper", "leads"],
   "license": "MIT",
   "author": "Preternix",

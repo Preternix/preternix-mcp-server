@@ -1,0 +1,81 @@
+# Publishes @preternix/apify-mcp to npm through GitHub Actions OIDC Trusted Publishing.
+# No npm token is stored anywhere: npm trusts this repository + workflow file
+# (configured once at https://www.npmjs.com/package/@preternix/apify-mcp/access).
+#
+# Release: bump "version" in package.json on main, then push a matching tag,
+# e.g. `git tag v1.0.1 && git push origin v1.0.1`. A manual run
+# (workflow_dispatch) publishes the version on main if npm does not have it yet.
+# The Official MCP Registry entry (com.preternix/apify-mcp) is verified by a DNS
+# key on preternix.com, which GitHub OIDC cannot provide, so `mcp-publisher publish`
+# stays a manual step (see RELEASING.md).
+
+name: Publish to npm
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: 'https://registry.npmjs.org'
+      # Trusted publishing needs npm CLI >= 11.5.1.
+      - name: Upgrade npm
+        run: |
+          npm install -g npm@latest
+          npm --version
+          node -e "const [a,b,c]=process.argv[1].split('.').map(Number); if (a<11||(a===11&&(b<5||(b===5&&c<1)))) { console.error('npm '+process.argv[1]+' is too old for trusted publishing'); process.exit(1) }" "$(npm --version)"
+
+      - name: Check the tag matches the package version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $version"
+            exit 1
+          fi
+
+      - name: Check server.json matches the package version
+        run: |
+          node -e "
+            const pkg = require('./package.json');
+            const srv = require('./server.json');
+            const bad = [srv.version, ...srv.packages.filter(p => p.identifier === pkg.name).map(p => p.version)].filter(v => v !== pkg.version);
+            if (bad.length) { console.error('server.json versions ' + bad.join(', ') + ' do not match package.json ' + pkg.version); process.exit(1); }
+          "
+
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm pack --dry-run
+
+      - name: Check npm does not already have this version
+        id: exists
+        run: |
+          name="$(node -p "require('./package.json').name")"
+          version="$(node -p "require('./package.json').version")"
+          if [ -n "$(npm view "$name@$version" version 2>/dev/null)" ]; then
+            echo "::notice::$name@$version is already on npm. Nothing to publish."
+            echo "published=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish with provenance (OIDC, no token)
+        if: steps.exists.outputs.published != 'true'
+        run: npm publish --provenance --access public

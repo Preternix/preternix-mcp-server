@@ -10,9 +10,9 @@
   "engines": { "node": ">=22" },
   "bin": { "preternix-apify-mcp": "./dist/cli.js" },
   "files": ["dist", "n8n-workflows", "server.json", "PRICING.md"],
-  "repository": { "type": "git", "url": "git+https://github.com/DeepMine-Research/preternix-mcp-server.git" },
-  "homepage": "https://github.com/DeepMine-Research/preternix-mcp-server#readme",
-  "bugs": { "url": "https://github.com/DeepMine-Research/preternix-mcp-server/issues" },
+  "repository": { "type": "git", "url": "git+https://github.com/Preternix/preternix-mcp-server.git" },
+  "homepage": "https://github.com/Preternix/preternix-mcp-server#readme",
+  "bugs": { "url": "https://github.com/Preternix/preternix-mcp-server/issues" },
   "publishConfig": { "access": "public" },
   "scripts": {
     "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json",

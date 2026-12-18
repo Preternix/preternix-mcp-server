@@ -23,7 +23,7 @@ npm test
 npm run verify:live
 npm pack --dry-run
 
-gh repo create DeepMine-Research/preternix-mcp-server --public --source=. --push \
+gh repo create Preternix/preternix-mcp-server --public --source=. --push \
   --description "Run twelve Preternix Apify Actors from any MCP client."
 npm publish --access public
 mcp-publisher login dns --domain preternix.com \

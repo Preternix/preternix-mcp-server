@@ -1,6 +1,6 @@
 # Release checklist
 
-Run these steps only after release approval. You need a GitHub account that can create repositories in the `DeepMine-Research` organization, an npm account that can publish to the `@preternix` scope, `mcp-publisher` and `openssl` installed, and the Ed25519 signing key for the `preternix.com` registry record.
+Run these steps only after release approval. You need a GitHub account that can create repositories in the `Preternix` organization, an npm account that can publish to the `@preternix` scope, `mcp-publisher` and `openssl` installed, and the Ed25519 signing key for the `preternix.com` registry record.
 
 ## One command
 
@@ -10,7 +10,7 @@ MCP_DNS_KEY_FILE=~/.config/preternix/mcp-registry-key.pem RELEASE_APPROVED=yes n
 
 `scripts/release.sh` refuses to run without `RELEASE_APPROVED=yes`, `MCP_DNS_KEY_FILE`, a clean `main`, and the four CLIs. It runs `npm ci`, `npm run build`, `npm test`, `npm run verify:live`, and `npm pack --dry-run`, then:
 
-1. **GitHub:** `gh repo create DeepMine-Research/preternix-mcp-server --public --source=. --push`
+1. **GitHub:** `gh repo create Preternix/preternix-mcp-server --public --source=. --push`
 2. **npm:** `npm publish --access public`
 3. **MCP Registry:** `mcp-publisher login dns --domain preternix.com`, then `mcp-publisher publish`. The registry name `com.preternix/apify-mcp` is verified by a DNS TXT record on `preternix.com`.
 

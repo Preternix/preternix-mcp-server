@@ -3,7 +3,7 @@
   "name": "com.preternix/apify-mcp",
   "title": "Preternix Apify MCP",
   "description": "Twenty Apify tools for web search, social posts, comments and jobs. Set a spend cap per call.",
-  "repository": { "url": "https://github.com/DeepMine-Research/preternix-mcp-server", "source": "github" },
+  "repository": { "url": "https://github.com/Preternix/preternix-mcp-server", "source": "github" },
   "version": "1.0.1",
   "packages": [
     {

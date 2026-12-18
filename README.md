@@ -205,4 +205,4 @@ For help, high-volume or enterprise use, email enterprise@preternix.com or visit
 
 [Preternix](https://preternix.com). Web data infrastructure and applied compute systems.
 
-[Report a bug](https://github.com/DeepMine-Research/preternix-mcp-server/issues) · [MIT license](LICENSE)
+[Report a bug](https://github.com/Preternix/preternix-mcp-server/issues) · [MIT license](LICENSE)

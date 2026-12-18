@@ -7,7 +7,7 @@ import { compactRows, fitRows, RESULT_BYTE_CAP, wireBytes } from './compact.js';
 import { dollars, perThousand, RESULT_EVENT, tierUsd, type Pricing } from './pricing.js';
 import snapshot from './actors.json' with { type: 'json' };
 
-export const version = '1.0.0';
+export const version = '1.0.1';
 
 interface ActorContract {
   id: string;

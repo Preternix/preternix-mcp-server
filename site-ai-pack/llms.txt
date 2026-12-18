@@ -1,6 +1,6 @@
 # Preternix
 
-> Preternix publishes low-cost, pay-per-result data scrapers (Apify Actors) for Google Maps, TikTok, YouTube, LinkedIn Jobs, Instagram, Meta Ads, Reddit, Threads and Amazon. The Actors run on the Apify platform under the username `deepmine`. There are no start fees and no logins or cookies, and runs use 512 MB by default. Prices are USD per 1,000 results for the Apify Free / Starter / Scale / Business plans, verified December 17, 2026 from the Apify Store API.
+> Preternix publishes low-cost, pay-per-result data scrapers (Apify Actors) for Google Maps, TikTok, YouTube, LinkedIn Jobs, Instagram, Meta Ads, Reddit, Threads and Amazon. The Actors run on the Apify platform under the username `deepmine`. There are no start fees and no logins or cookies, and runs use 512 MB by default. Prices are USD per 1,000 results for the Apify Free / Starter / Scale / Business plans, verified December 18, 2026 from the Apify Store API.
 
 Each Store page at apify.com/deepmine/<actor-slug> shows current prices, the input schema and example output. Results can be read as JSON, CSV or Excel from the run's dataset.
 
@@ -24,7 +24,7 @@ Each Store page at apify.com/deepmine/<actor-slug> shows current prices, the inp
 
 - Apify hosted MCP server (sign in with your Apify account, no token in config): https://mcp.apify.com?tools=deepmine/<actor-slug>
 - Several Actors in one connector: https://mcp.apify.com?tools=deepmine/google-maps-scraper,deepmine/google-maps-reviews-scraper,deepmine/tiktok-search-api,deepmine/instagram-reels-search,deepmine/youtube-scraper,deepmine/linkedin-jobs-search,deepmine/meta-ad-library
-- Preternix MCP server for any MCP client: `npx -y @preternix/apify-mcp` with `APIFY_TOKEN` set. It offers 12 tools including Google Maps Search, Google Search, Instagram Reels Search, Instagram Posts and Profiles, TikTok Search, TikTok Videos, YouTube Videos, YouTube Transcripts, Reddit Search, LinkedIn Jobs Search, Meta Ads Search and Amazon Products. Package: https://www.npmjs.com/package/@preternix/apify-mcp
+- Preternix MCP server for any MCP client: `npx -y @preternix/apify-mcp` with `APIFY_TOKEN` set. It offers 20 tools including Google Maps Search, Google Search, Instagram Reels Search, Instagram Posts and Profiles, Instagram Profiles, Instagram Related Profiles, TikTok Search, TikTok Videos, TikTok Comments, YouTube Videos, YouTube Transcripts, Reddit Search, Reddit Comments, Subreddit Posts, LinkedIn Jobs Search, Google Jobs Search, Job Boards Search, Meta Ads Search, Facebook Comments and Amazon Products. Package: https://www.npmjs.com/package/@preternix/apify-mcp
 - No Apify account: agents can buy a prepaid, spend-capped token at https://agi.apify.com
 - REST: POST https://api.apify.com/v2/acts/deepmine~<actor-slug>/run-sync-get-dataset-items?maxTotalChargeUsd=0.5 with the Actor input as the JSON body.
 

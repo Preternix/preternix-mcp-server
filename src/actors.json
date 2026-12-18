@@ -769,6 +769,9 @@
             "exact"
           ]
         },
+        "outputFormat": {
+          "type": "string"
+        },
         "query": {
           "type": "string"
         },
@@ -808,6 +811,12 @@
         "newest",
         "most_viewed",
         "most_liked"
+      ],
+      "outputFormat": [
+        "auto",
+        "native",
+        "apify",
+        "memo23"
       ]
     },
     "pricing": {
@@ -1054,6 +1063,7 @@
       "highlightReelCount",
       "hours",
       "id",
+      "igPlayCount",
       "ig_business",
       "igtvVideoCount",
       "images",
@@ -1160,6 +1170,7 @@
       "searchTerm",
       "seedUsername",
       "shares",
+      "sharesCount",
       "shortCode",
       "shouldShowCategory",
       "showAccountTransparencyDetails",
@@ -1190,6 +1201,480 @@
       "videoPlayCount",
       "videoUrl",
       "videoViewCount",
+      "zipCode"
+    ]
+  },
+  "deepmine/instagram-profile-scraper": {
+    "id": "1KZWzXLQKCUEM7zyC",
+    "title": "Instagram Profile Scraper",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "usernames": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "includeLatestPosts": {
+          "type": "boolean"
+        },
+        "includeReels": {
+          "type": "boolean"
+        },
+        "maxResults": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "includeStats": {
+          "type": "boolean"
+        },
+        "includeAboutSection": {
+          "type": "boolean"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "includeDetails": {
+          "type": "boolean"
+        },
+        "includeProfileRecord": {
+          "type": "boolean"
+        },
+        "includeVideoViews": {
+          "type": "boolean"
+        },
+        "includeCompatibilityKeys": {
+          "type": "boolean"
+        },
+        "includeContactDetails": {
+          "type": "boolean"
+        },
+        "proxyConfiguration": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "suggested": {},
+    "pricing": {
+      "model": "PAY_PER_EVENT",
+      "effectiveAt": "2026-12-13T17:39:00.000Z",
+      "events": {
+        "apify-default-dataset-item": {
+          "title": "Profile",
+          "usd": {
+            "FREE": 0.00059,
+            "BRONZE": 0.00059,
+            "SILVER": 0.00052,
+            "GOLD": 0.00045
+          }
+        }
+      }
+    },
+    "outputFields": [
+      "about",
+      "accountType",
+      "addressStreet",
+      "avgComments",
+      "avgLikes",
+      "avgVideoViews",
+      "bestRecentPostUrl",
+      "bioHashtags",
+      "bioLinks",
+      "bioMentions",
+      "biography",
+      "biographySnippet",
+      "businessAddress",
+      "businessCategoryName",
+      "city",
+      "contactEmail",
+      "contactPhone",
+      "creatorAnalytics",
+      "daysSinceLastPost",
+      "depth",
+      "discoveredFrom",
+      "engagementRate",
+      "engagementRatePct",
+      "externalUrl",
+      "externalUrlLinkshimmed",
+      "externalUrlShimmed",
+      "externalUrls",
+      "facebookPage",
+      "fbid",
+      "followerTier",
+      "followerToFollowingRatio",
+      "followersCount",
+      "followsCount",
+      "fullName",
+      "hasChannel",
+      "hasLongformMedia",
+      "hasMoreHighlights",
+      "hasProfilePic",
+      "hasPublicEmail",
+      "hasPublicStory",
+      "hasReels",
+      "hasStoryArchive",
+      "hideCreatorMarketplaceBadge",
+      "highlightReelCount",
+      "highlights",
+      "id",
+      "igtvVideoCount",
+      "inputUrl",
+      "isActiveOnThreads",
+      "isBusinessAccount",
+      "isCannes",
+      "isCoppaEnforced",
+      "isEmbedsDisabled",
+      "isMemorialized",
+      "isPrivate",
+      "isProfessionalAccount",
+      "isRegulatedC18",
+      "isUnpublished",
+      "isVerified",
+      "joinedRecently",
+      "lastPostAt",
+      "lastReelAt",
+      "latestIgtvVideos",
+      "latestPosts",
+      "latestReels",
+      "latestStoryAt",
+      "linkedFacebookPage",
+      "medianLikes",
+      "postsCount",
+      "postsPerWeek",
+      "private",
+      "profilePicGenaiToolInfo",
+      "profilePicUrl",
+      "profilePicUrlHD",
+      "profileUrl",
+      "pronouns",
+      "rank",
+      "reelsAvgComments",
+      "reelsAvgLikes",
+      "reelsAvgViews",
+      "reelsMedianViews",
+      "reelsViewsToFollowers",
+      "relatedProfiles",
+      "scrapedAt",
+      "seedUsername",
+      "shouldShowCategory",
+      "showAccountTransparencyDetails",
+      "threadsNetProfile",
+      "threadsUsername",
+      "topHashtags",
+      "transparencyLabel",
+      "transparencyProduct",
+      "url",
+      "username",
+      "verified",
+      "zipCode"
+    ]
+  },
+  "deepmine/instagram-related-profiles": {
+    "id": "niC7VIZ1k3kvCIDvp",
+    "title": "Instagram Related Profiles Scraper",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "usernames": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "related",
+            "profiles"
+          ]
+        },
+        "seedDatasetId": {
+          "type": "string"
+        },
+        "maxDepth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 11
+        },
+        "maxResultsPerProfile": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "includeStats": {
+          "type": "boolean"
+        },
+        "includeDetails": {
+          "type": "boolean"
+        },
+        "sortBy": {
+          "type": "string",
+          "enum": [
+            "instagram",
+            "bestMatch"
+          ]
+        },
+        "minSimilarityScore": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "minSeedOverlap": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "taggedNetworkFallback": {
+          "type": "boolean"
+        },
+        "minFollowers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxFollowers": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minPosts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxPosts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minEngagementRate": {
+          "type": "number",
+          "minimum": 0
+        },
+        "maxEngagementRate": {
+          "type": "number",
+          "minimum": 0
+        },
+        "minMedianEngagementRate": {
+          "type": "number",
+          "minimum": 0
+        },
+        "minPostsInPeriod": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "postsCheckPeriodDays": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "lastPostDays": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3650
+        },
+        "lastReelDays": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3650
+        },
+        "isVerified": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no"
+          ]
+        },
+        "isPrivate": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no"
+          ]
+        },
+        "isBusinessAccount": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no"
+          ]
+        },
+        "bioKeywords": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "profileCategories": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "hasWebsite": {
+          "type": "string",
+          "enum": [
+            "yes",
+            "no"
+          ]
+        },
+        "profileLanguage": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "keepUnknownLanguage": {
+          "type": "boolean"
+        },
+        "maxResults": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "includeReels": {
+          "type": "boolean"
+        },
+        "includeLatestPosts": {
+          "type": "boolean"
+        },
+        "includeActivityMetrics": {
+          "type": "boolean"
+        },
+        "includeContactDetails": {
+          "type": "boolean"
+        },
+        "contactSearchSeconds": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "proxyConfiguration": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "suggested": {},
+    "pricing": {
+      "model": "PAY_PER_EVENT",
+      "effectiveAt": "2026-12-13T17:39:00.000Z",
+      "events": {
+        "apify-default-dataset-item": {
+          "title": "Profile",
+          "usd": {
+            "FREE": 0.00079,
+            "BRONZE": 0.00079,
+            "SILVER": 0.00069,
+            "GOLD": 0.00059
+          }
+        }
+      }
+    },
+    "outputFields": [
+      "accountType",
+      "addressLatitude",
+      "addressLongitude",
+      "addressStreet",
+      "avgComments",
+      "avgLikes",
+      "bioHashtags",
+      "bioLinks",
+      "bioMentions",
+      "biography",
+      "biographySnippet",
+      "businessAddress",
+      "businessCategoryName",
+      "businessContactMethod",
+      "businessContactSource",
+      "businessEmail",
+      "businessPhoneNumber",
+      "city",
+      "contactEmail",
+      "contactPhone",
+      "daysSinceLastPost",
+      "depth",
+      "detectedLanguage",
+      "discoveredFrom",
+      "emails",
+      "engagementQuality",
+      "engagementRate",
+      "externalUrl",
+      "externalUrlLinkshimmed",
+      "fbid",
+      "followersCount",
+      "followsCount",
+      "fullName",
+      "hasChannel",
+      "hasLongformMedia",
+      "hasProfilePic",
+      "hasPublicStory",
+      "hasReels",
+      "hasStoryArchive",
+      "hideCreatorMarketplaceBadge",
+      "highlightReelCount",
+      "id",
+      "igtvVideoCount",
+      "inputUrl",
+      "isActiveOnThreads",
+      "isBusinessAccount",
+      "isCannes",
+      "isCoppaEnforced",
+      "isEmbedsDisabled",
+      "isMemorialized",
+      "isPrivate",
+      "isProfessionalAccount",
+      "isRegulatedC18",
+      "isUnpublished",
+      "isVerified",
+      "joinedRecently",
+      "lastPostAt",
+      "lastReelAt",
+      "latestIgtvVideos",
+      "latestPosts",
+      "latestReels",
+      "latestStoryAt",
+      "linkPageLinks",
+      "linkedFacebookPage",
+      "matchedSeeds",
+      "medianEngagementRate",
+      "message",
+      "noResults",
+      "pagesScanned",
+      "phones",
+      "postsCount",
+      "postsLast30Days",
+      "postsLast30DaysComplete",
+      "postsPerMonth",
+      "profilePicGenaiToolInfo",
+      "profilePicUrl",
+      "profilePicUrlHD",
+      "profileUrl",
+      "pronouns",
+      "rank",
+      "reelsAvgComments",
+      "reelsAvgLikes",
+      "reelsAvgViews",
+      "reelsMedianViews",
+      "reelsViewsToFollowers",
+      "relatedProfiles",
+      "scrapedAt",
+      "searchQuery",
+      "seedCount",
+      "seedUsername",
+      "shouldShowCategory",
+      "showAccountTransparencyDetails",
+      "similarityReasons",
+      "similarityScore",
+      "source",
+      "suggestedByCount",
+      "threadsUsername",
+      "transparencyLabel",
+      "transparencyProduct",
+      "username",
+      "whatsappNumbers",
       "zipCode"
     ]
   },
@@ -1348,7 +1833,8 @@
       "outputFormat": [
         "auto",
         "native",
-        "clockworks"
+        "clockworks",
+        "xmolodtsov"
       ]
     },
     "pricing": {
@@ -1502,6 +1988,9 @@
           "type": "integer",
           "minimum": 1
         },
+        "includeSubtitles": {
+          "type": "boolean"
+        },
         "postedAfter": {
           "type": "string",
           "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}.*$|^\\d+\\s*(minute|hour|day|week|month|year)s?(\\s+ago)?$"
@@ -1567,9 +2056,6 @@
           "minimum": 0
         },
         "uniqueAuthors": {
-          "type": "boolean"
-        },
-        "includeSubtitles": {
           "type": "boolean"
         },
         "maxCommentsPerVideo": {
@@ -1763,6 +2249,170 @@
       "videoId",
       "videoUrl",
       "width"
+    ]
+  },
+  "deepmine/tiktok-comments-scraper": {
+    "id": "ta2wlC3ylMM9Gio8v",
+    "title": "TikTok Comments Scraper",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "videos": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "maxCommentsPerVideo": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "includeReplies": {
+          "type": "boolean"
+        },
+        "maxRepliesPerComment": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "commenterProfiles": {
+          "type": "boolean"
+        },
+        "profiles": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "videosPerProfile": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "profileSorting": {
+          "type": "string",
+          "enum": [
+            "latest",
+            "popular",
+            "oldest"
+          ]
+        },
+        "profileSections": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "videos",
+              "reposts"
+            ]
+          }
+        },
+        "postedAfter": {
+          "type": "string",
+          "pattern": "^$|^(\\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])(T[0-2]\\d:[0-5]\\d(:[0-5]\\d)?(\\.\\d+)?Z?)?$|^(\\d+)\\s*(minute|hour|day|week|month|year)s?$"
+        },
+        "postedBefore": {
+          "type": "string",
+          "pattern": "^$|^(\\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])(T[0-2]\\d:[0-5]\\d(:[0-5]\\d)?(\\.\\d+)?Z?)?$|^(\\d+)\\s*(minute|hour|day|week|month|year)s?$"
+        },
+        "excludePinnedPosts": {
+          "type": "boolean"
+        },
+        "hashtags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "videosPerHashtag": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxItems": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "proxyConfiguration": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "suggested": {},
+    "pricing": {
+      "model": "PAY_PER_EVENT",
+      "effectiveAt": "2026-12-13T17:38:53.000Z",
+      "events": {
+        "apify-default-dataset-item": {
+          "title": "Comment",
+          "usd": {
+            "FREE": 0.00015,
+            "BRONZE": 0.00015,
+            "SILVER": 0.00012,
+            "GOLD": 0.0001
+          }
+        }
+      }
+    },
+    "outputFields": [
+      "commentId",
+      "commentPostUrl",
+      "commentStatus",
+      "commentType",
+      "commentUrl",
+      "commenterAvatar",
+      "commenterAvatarLarge",
+      "commenterBio",
+      "commenterBioLinkUrl",
+      "commenterFollowers",
+      "commenterFollowing",
+      "commenterHasEmail",
+      "commenterHasPhone",
+      "commenterId",
+      "commenterJoinedAt",
+      "commenterLanguage",
+      "commenterLikes",
+      "commenterName",
+      "commenterPrivate",
+      "commenterSecUid",
+      "commenterUrl",
+      "commenterUsername",
+      "commenterVerified",
+      "commenterVideos",
+      "error",
+      "errorDescription",
+      "hashtag",
+      "hashtags",
+      "imageUrls",
+      "input",
+      "isHighPurchaseIntent",
+      "isLikedByCreator",
+      "isPinned",
+      "isReply",
+      "language",
+      "likes",
+      "mentionedUsers",
+      "mentions",
+      "message",
+      "noResults",
+      "parentCommentId",
+      "postedAt",
+      "postedAtTimestamp",
+      "profileSection",
+      "rank",
+      "replies",
+      "replyToCommentId",
+      "replyToUsername",
+      "scrapedAt",
+      "stickerUrl",
+      "text",
+      "textSnippet",
+      "videoAuthorUsername",
+      "videoCaption",
+      "videoCommentCount",
+      "videoId",
+      "videoPlayCount",
+      "videoUrl"
     ]
   },
   "deepmine/youtube-scraper": {
@@ -2221,6 +2871,14 @@
           "type": "integer",
           "minimum": 1
         },
+        "maxItemsPerSource": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "includeComments": {
+          "type": "boolean"
+        },
         "subreddits": {
           "type": "array",
           "items": {
@@ -2231,6 +2889,7 @@
         "sort": {
           "type": "string",
           "enum": [
+            "",
             "hot",
             "new",
             "top",
@@ -2314,9 +2973,6 @@
         "maximizeCoverage": {
           "type": "boolean"
         },
-        "includeComments": {
-          "type": "boolean"
-        },
         "maxCommentsPerPost": {
           "type": "integer",
           "minimum": 1,
@@ -2335,7 +2991,8 @@
             "new",
             "controversial",
             "old",
-            "qa"
+            "qa",
+            "best"
           ]
         },
         "nestedComments": {
@@ -2402,11 +3059,6 @@
         "includeLeadIntent": {
           "type": "boolean"
         },
-        "maxItemsPerSource": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 100000
-        },
         "fastMode": {
           "type": "boolean"
         },
@@ -2422,7 +3074,11 @@
             "standard",
             "rag_markdown",
             "default",
-            "jsonl-finetune"
+            "jsonl-finetune",
+            "auto",
+            "native",
+            "trudax",
+            "rag-markdown"
           ]
         },
         "includeCommunityRules": {
@@ -2676,12 +3332,661 @@
       "wordCount"
     ]
   },
+  "deepmine/reddit-comments-scraper": {
+    "id": "ahyFINjmc7xFdFeLg",
+    "title": "Reddit Comments Scraper",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "startUrls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          }
+        },
+        "maxCommentsPerPost": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "commentSort": {
+          "type": "string",
+          "enum": [
+            "confidence",
+            "top",
+            "new",
+            "controversial",
+            "old",
+            "qa",
+            "best"
+          ]
+        },
+        "commentDepth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "maxItemsPerSource": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "nestedComments": {
+          "type": "boolean"
+        },
+        "postedAfter": {
+          "type": "string"
+        },
+        "postedBefore": {
+          "type": "string"
+        },
+        "onlyCommentsNewerThan": {
+          "type": "string"
+        },
+        "includeNSFW": {
+          "type": "boolean"
+        },
+        "includeSentiment": {
+          "type": "boolean"
+        },
+        "includeLeadIntent": {
+          "type": "boolean"
+        },
+        "maxResults": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "outputFormat": {
+          "type": "string",
+          "enum": [
+            "standard",
+            "rag_markdown",
+            "default",
+            "rag-markdown"
+          ]
+        },
+        "writeTables": {
+          "type": "boolean",
+          "nullable": true
+        },
+        "proxyConfiguration": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "suggested": {},
+    "pricing": {
+      "model": "PAY_PER_EVENT",
+      "effectiveAt": "2026-12-17T01:11:50.000Z",
+      "events": {
+        "apify-default-dataset-item": {
+          "title": "Result",
+          "usd": {
+            "BRONZE": 0.00015,
+            "FREE": 0.00015,
+            "GOLD": 0.00012,
+            "SILVER": 0.00013
+          }
+        }
+      }
+    },
+    "outputFields": [
+      "acceptFollowers",
+      "accountAgeDays",
+      "adWhitelistLevel",
+      "ageHours",
+      "allAwardings",
+      "allowGalleries",
+      "allowImages",
+      "allowPolls",
+      "allowVideogifs",
+      "allowVideos",
+      "archived",
+      "authorFlairText",
+      "authorId",
+      "authorPremium",
+      "awardeeKarma",
+      "awarderKarma",
+      "bannedBy",
+      "bannerUrl",
+      "body",
+      "bodyHtml",
+      "bodyLength",
+      "bodySnippet",
+      "category",
+      "collapsed",
+      "collapsedBecauseCrowdControl",
+      "collapsedReason",
+      "commentImageUrls",
+      "commentKarma",
+      "commentMediaAssets",
+      "commentToScoreRatio",
+      "commentsCount",
+      "commentsPerHour",
+      "communityAgeDays",
+      "communityName",
+      "contentCategories",
+      "contentUrl",
+      "contestMode",
+      "controversiality",
+      "createdAt",
+      "createdUtc",
+      "crosspostParentAuthor",
+      "crosspostParentId",
+      "crosspostParentList",
+      "crosspostParentScore",
+      "crosspostParentSubreddit",
+      "crosspostParentTitle",
+      "crosspostParentUrl",
+      "dataType",
+      "depth",
+      "description",
+      "descriptionHtml",
+      "descriptionSnippet",
+      "displayName",
+      "distinguished",
+      "domain",
+      "edited",
+      "editedAt",
+      "embed",
+      "emojisEnabled",
+      "engagementTotal",
+      "flair",
+      "followers",
+      "fullDescription",
+      "galleryCaptions",
+      "galleryCount",
+      "galleryData",
+      "galleryImages",
+      "gilded",
+      "hasMedia",
+      "hasVerifiedEmail",
+      "headerImage",
+      "headerTitle",
+      "headline",
+      "hidden",
+      "hideFromRobots",
+      "iconUrl",
+      "id",
+      "imageUrls",
+      "images",
+      "input",
+      "inputType",
+      "isAd",
+      "isDeletedOrRemoved",
+      "isEmployee",
+      "isGallery",
+      "isGold",
+      "isHighEngagement",
+      "isMod",
+      "isOriginalContent",
+      "isRobotIndexable",
+      "isSelf",
+      "isSubmitter",
+      "isSuspended",
+      "isVerified",
+      "isVideo",
+      "language",
+      "leadIntent",
+      "linkFlairEnabled",
+      "linkFlairRichtext",
+      "linkFlairTemplateId",
+      "locked",
+      "media",
+      "mediaAssets",
+      "mediaMetadata",
+      "mediaType",
+      "mentionedSubreddits",
+      "mentionedUsers",
+      "modReasonTitle",
+      "numCrossposts",
+      "numDuplicates",
+      "numberOfReplies",
+      "oldRedditUrl",
+      "onlineUsersCount",
+      "originalContentTagEnabled",
+      "outboundLinks",
+      "outboundUrlHost",
+      "over18",
+      "parentId",
+      "parentKind",
+      "parsedAuthorId",
+      "parsedCommunityId",
+      "parsedCommunityName",
+      "parsedId",
+      "parsedParentId",
+      "parsedPostId",
+      "permalink",
+      "pinned",
+      "pollData",
+      "pollOptions",
+      "pollTotalVotes",
+      "pollVotingEndAt",
+      "postAuthor",
+      "postCommentsCount",
+      "postCreatedAt",
+      "postHint",
+      "postId",
+      "postKarma",
+      "postTitle",
+      "postType",
+      "postUpVotes",
+      "postUrl",
+      "preview",
+      "previousNames",
+      "primaryColor",
+      "profileCommunity",
+      "profileVisibility",
+      "publicDescriptionHtml",
+      "quarantined",
+      "ragChunkId",
+      "ragMarkdown",
+      "ragMetadata",
+      "removalReason",
+      "removedBy",
+      "removedByCategory",
+      "restrictCommenting",
+      "restrictPosting",
+      "rootCommentId",
+      "rules",
+      "scoreHidden",
+      "scorePerHour",
+      "scrapedAt",
+      "searchQuery",
+      "secureMedia",
+      "secureMediaEmbed",
+      "sentiment",
+      "sentimentScore",
+      "shortUrl",
+      "snoovatarImg",
+      "spoiler",
+      "spoilersEnabled",
+      "stickied",
+      "submissionType",
+      "submitText",
+      "subredditId",
+      "subredditSubscribers",
+      "subredditType",
+      "subscribers",
+      "suggestedCommentSort",
+      "suggestedSort",
+      "thumbnail",
+      "title",
+      "titleLength",
+      "totalAwardsReceived",
+      "totalKarma",
+      "totalReplies",
+      "unrepliableReason",
+      "upVotes",
+      "upvoteRatio",
+      "url",
+      "userFlairEnabled",
+      "username",
+      "videoDuration",
+      "videoHasAudio",
+      "videoHeight",
+      "videoHlsUrl",
+      "videoUrl",
+      "videoWidth",
+      "weeklyActiveUsers",
+      "weeklyContributions",
+      "whitelistStatus",
+      "wikiEnabled",
+      "wordCount"
+    ]
+  },
+  "deepmine/subreddit-scraper": {
+    "id": "sh3I1h9R7jsOPPUOt",
+    "title": "Subreddit Scraper",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "subreddits": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "sort": {
+          "type": "string",
+          "enum": [
+            "hot",
+            "new",
+            "top",
+            "rising",
+            "controversial"
+          ]
+        },
+        "time": {
+          "type": "string",
+          "enum": [
+            "hour",
+            "day",
+            "week",
+            "month",
+            "year",
+            "all"
+          ]
+        },
+        "maxItemsPerSource": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "includeComments": {
+          "type": "boolean"
+        },
+        "maxCommentsPerPost": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "commentDepth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "commentSort": {
+          "type": "string",
+          "enum": [
+            "confidence",
+            "top",
+            "new",
+            "controversial",
+            "old",
+            "qa",
+            "best"
+          ]
+        },
+        "postedAfter": {
+          "type": "string"
+        },
+        "postedBefore": {
+          "type": "string"
+        },
+        "minScore": {
+          "type": "integer",
+          "minimum": -100000,
+          "maximum": 10000000
+        },
+        "includeNSFW": {
+          "type": "boolean"
+        },
+        "flair": {
+          "type": "string"
+        },
+        "minComments": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxNumComments": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "moderatorsOnly": {
+          "type": "boolean"
+        },
+        "filterKeywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excludeKeywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "includeSentiment": {
+          "type": "boolean"
+        },
+        "includeLeadIntent": {
+          "type": "boolean"
+        },
+        "maxResults": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000000
+        },
+        "outputFormat": {
+          "type": "string",
+          "enum": [
+            "standard",
+            "rag_markdown",
+            "default",
+            "rag-markdown"
+          ]
+        },
+        "proxyConfiguration": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false
+    },
+    "suggested": {},
+    "pricing": {
+      "model": "PAY_PER_EVENT",
+      "effectiveAt": "2026-12-17T01:11:49.000Z",
+      "events": {
+        "apify-default-dataset-item": {
+          "title": "Result",
+          "usd": {
+            "BRONZE": 0.00007,
+            "FREE": 0.00007,
+            "GOLD": 0.00005,
+            "SILVER": 0.00006
+          }
+        }
+      }
+    },
+    "outputFields": [
+      "acceptFollowers",
+      "accountAgeDays",
+      "adWhitelistLevel",
+      "ageHours",
+      "allAwardings",
+      "allowGalleries",
+      "allowImages",
+      "allowPolls",
+      "allowVideogifs",
+      "allowVideos",
+      "archived",
+      "authorFlairText",
+      "authorId",
+      "authorPremium",
+      "awardeeKarma",
+      "awarderKarma",
+      "bannedBy",
+      "bannerUrl",
+      "body",
+      "bodyHtml",
+      "bodyLength",
+      "bodySnippet",
+      "category",
+      "collapsed",
+      "collapsedBecauseCrowdControl",
+      "collapsedReason",
+      "commentKarma",
+      "commentToScoreRatio",
+      "commentsCount",
+      "commentsPerHour",
+      "communityAgeDays",
+      "communityName",
+      "contentCategories",
+      "contentUrl",
+      "contestMode",
+      "controversiality",
+      "createdAt",
+      "createdUtc",
+      "crosspostParentId",
+      "crosspostParentList",
+      "crosspostParentUrl",
+      "dataType",
+      "depth",
+      "description",
+      "descriptionHtml",
+      "descriptionSnippet",
+      "displayName",
+      "distinguished",
+      "domain",
+      "edited",
+      "editedAt",
+      "embed",
+      "emojisEnabled",
+      "engagementTotal",
+      "flair",
+      "followers",
+      "fullDescription",
+      "galleryCaptions",
+      "galleryCount",
+      "galleryData",
+      "galleryImages",
+      "gilded",
+      "hasMedia",
+      "hasVerifiedEmail",
+      "headerImage",
+      "headerTitle",
+      "headline",
+      "hidden",
+      "hideFromRobots",
+      "iconUrl",
+      "id",
+      "imageUrls",
+      "images",
+      "input",
+      "inputType",
+      "isAd",
+      "isDeletedOrRemoved",
+      "isEmployee",
+      "isGallery",
+      "isGold",
+      "isHighEngagement",
+      "isMod",
+      "isOriginalContent",
+      "isRobotIndexable",
+      "isSelf",
+      "isSubmitter",
+      "isSuspended",
+      "isVerified",
+      "isVideo",
+      "language",
+      "leadIntent",
+      "linkFlairEnabled",
+      "linkFlairRichtext",
+      "linkFlairTemplateId",
+      "locked",
+      "media",
+      "mediaAssets",
+      "mediaMetadata",
+      "mediaType",
+      "modReasonTitle",
+      "numCrossposts",
+      "numDuplicates",
+      "numberOfReplies",
+      "oldRedditUrl",
+      "onlineUsersCount",
+      "originalContentTagEnabled",
+      "outboundUrlHost",
+      "over18",
+      "parentId",
+      "parentKind",
+      "parsedAuthorId",
+      "parsedCommunityId",
+      "parsedCommunityName",
+      "parsedId",
+      "parsedParentId",
+      "parsedPostId",
+      "permalink",
+      "pinned",
+      "pollData",
+      "postAuthor",
+      "postCommentsCount",
+      "postCreatedAt",
+      "postHint",
+      "postId",
+      "postKarma",
+      "postTitle",
+      "postType",
+      "postUpVotes",
+      "postUrl",
+      "preview",
+      "previousNames",
+      "primaryColor",
+      "profileCommunity",
+      "profileVisibility",
+      "publicDescriptionHtml",
+      "quarantined",
+      "ragChunkId",
+      "ragMarkdown",
+      "ragMetadata",
+      "removalReason",
+      "removedBy",
+      "removedByCategory",
+      "restrictCommenting",
+      "restrictPosting",
+      "rootCommentId",
+      "rules",
+      "scoreHidden",
+      "scorePerHour",
+      "scrapedAt",
+      "searchQuery",
+      "secureMedia",
+      "secureMediaEmbed",
+      "sentiment",
+      "sentimentScore",
+      "shortUrl",
+      "snoovatarImg",
+      "spoiler",
+      "spoilersEnabled",
+      "stickied",
+      "submissionType",
+      "submitText",
+      "subredditId",
+      "subredditSubscribers",
+      "subredditType",
+      "subscribers",
+      "suggestedCommentSort",
+      "suggestedSort",
+      "thumbnail",
+      "title",
+      "titleLength",
+      "totalAwardsReceived",
+      "totalKarma",
+      "unrepliableReason",
+      "upVotes",
+      "upvoteRatio",
+      "url",
+      "userFlairEnabled",
+      "username",
+      "videoUrl",
+      "weeklyActiveUsers",
+      "weeklyContributions",
+      "whitelistStatus",
+      "wikiEnabled",
+      "wordCount"
+    ]
+  },
   "deepmine/linkedin-jobs-search": {
     "id": "0IXbIKrdAJaQ1rQVM",
     "title": "LinkedIn Jobs Scraper",
     "inputSchema": {
       "type": "object",
       "properties": {
+        "searchUrls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "keywords": {
           "type": "string"
         },
@@ -2714,12 +4019,6 @@
         },
         "includeCompanyDetails": {
           "type": "boolean"
-        },
-        "searchUrls": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
         },
         "sortBy": {
           "type": "string",
@@ -2877,6 +4176,16 @@
         "geoId": {
           "type": "string"
         },
+        "outputCompatibility": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "native",
+            "curious_coder",
+            "valig",
+            "bebity"
+          ]
+        },
         "proxyConfiguration": {
           "type": "object"
         }
@@ -2901,24 +4210,33 @@
     },
     "outputFields": [
       "applicants",
+      "applicantsCount",
       "applicantsText",
+      "applicationsCount",
       "applyType",
       "applyUrl",
       "benefits",
       "company",
+      "companyAddress",
       "companyAffiliatedPages",
       "companyCity",
       "companyCountry",
       "companyDescription",
       "companyDomain",
+      "companyEmployeeCount",
+      "companyEmployeesCount",
       "companyEmployeesOnLinkedIn",
+      "companyFollowerCount",
       "companyFollowers",
       "companyFounded",
       "companyHeadquarters",
       "companyId",
+      "companyIndustries",
       "companyIndustry",
       "companyInput",
+      "companyLinkedinUrl",
       "companyLogo",
+      "companyName",
       "companyOfficeLocations",
       "companyPostalCode",
       "companyRecentPosts",
@@ -2934,24 +4252,32 @@
       "companyUrl",
       "companyWebsite",
       "contactEmail",
+      "contractType",
       "description",
       "descriptionHtml",
       "descriptionSnippet",
+      "descriptionText",
       "detailsStatus",
       "emails",
       "employmentType",
+      "experienceLevel",
+      "id",
       "industries",
+      "inputUrl",
       "isEasyApply",
       "isReposted",
+      "jobFunction",
       "jobId",
       "jobInsights",
       "jobPosterName",
       "jobPosterPhoto",
+      "jobPosterProfileUrl",
       "jobPosterTitle",
       "jobPosterUrl",
       "jobState",
       "jobUrl",
       "keywordMatchScore",
+      "link",
       "location",
       "locationCity",
       "locationCountry",
@@ -2960,11 +4286,23 @@
       "peopleAlsoViewed",
       "phones",
       "postedAt",
+      "postedAtRelative",
+      "postedDate",
+      "postedTime",
       "postedTimeAgo",
+      "posterFullName",
+      "posterHeadline",
+      "posterPhoto",
+      "posterProfileUrl",
+      "publishedAt",
+      "recruiterName",
+      "recruiterUrl",
+      "refId",
       "relatedSearches",
       "salary",
       "salaryAppliesTo",
       "salaryCurrency",
+      "salaryInfo",
       "salaryMax",
       "salaryMin",
       "salaryPeriod",
@@ -2974,12 +4312,235 @@
       "searchKeywords",
       "searchLocation",
       "searchUrl",
+      "sector",
       "seniority",
+      "seniorityLevel",
       "similarJobs",
       "title",
+      "trackingId",
       "unmatchedKeywords",
+      "url",
+      "workType",
       "workplaceType",
       "yearsOfExperience"
+    ]
+  },
+  "deepmine/google-jobs-scraper": {
+    "id": "VPN5NmiGYyJmwG9Xd",
+    "title": "Google Jobs Scraper",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "queries": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 512
+          },
+          "minItems": 1
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "countryCode": {
+          "type": "string",
+          "pattern": "^[a-zA-Z]{2}$"
+        },
+        "languageCode": {
+          "type": "string",
+          "pattern": "^[a-zA-Z]{2,3}([-_][a-zA-Z]{2})?$"
+        },
+        "datePosted": {
+          "type": "string",
+          "enum": [
+            "any",
+            "today",
+            "3days",
+            "week",
+            "month"
+          ]
+        },
+        "jobType": {
+          "type": "string",
+          "enum": [
+            "any",
+            "Full-time",
+            "Part-time",
+            "Contract",
+            "Internship",
+            "Temporary",
+            "Freelance"
+          ]
+        },
+        "remoteOnly": {
+          "type": "boolean"
+        },
+        "maxResultsPerQuery": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxResults": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "queries"
+      ],
+      "additionalProperties": false
+    },
+    "suggested": {},
+    "pricing": {
+      "model": "PAY_PER_EVENT",
+      "effectiveAt": "2026-12-17T18:06:17.000Z",
+      "events": {
+        "apify-default-dataset-item": {
+          "title": "Job",
+          "usd": {
+            "FREE": 0.00025,
+            "BRONZE": 0.00025,
+            "SILVER": 0.00022,
+            "GOLD": 0.00019
+          }
+        }
+      }
+    },
+    "outputFields": [
+      "applyLinks",
+      "company",
+      "companyLogo",
+      "datePosted",
+      "datePostedEstimated",
+      "description",
+      "highlights",
+      "jobId",
+      "location",
+      "postedAt",
+      "query",
+      "remote",
+      "salary",
+      "salaryCurrency",
+      "salaryMax",
+      "salaryMin",
+      "salaryPeriod",
+      "scheduleType",
+      "scrapedAt",
+      "shareLink",
+      "title",
+      "via"
+    ]
+  },
+  "deepmine/all-in-one-job-board-scraper": {
+    "id": "3e5hxoFyQQTjDtR0A",
+    "title": "All-in-One Job Board Scraper",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "boards": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "all",
+              "major",
+              "remoteok",
+              "remotive",
+              "himalayas",
+              "arbeitnow",
+              "weworkremotely",
+              "linkedin",
+              "indeed",
+              "glassdoor",
+              "google_jobs",
+              "greenhouse",
+              "lever",
+              "ashby"
+            ]
+          }
+        },
+        "jobType": {
+          "type": "string",
+          "enum": [
+            "any",
+            "full-time",
+            "part-time",
+            "contract",
+            "internship"
+          ]
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "location": {
+          "type": "string"
+        },
+        "remoteOnly": {
+          "type": "boolean"
+        },
+        "companyCareerUrls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "datePosted": {
+          "type": "string",
+          "enum": [
+            "any",
+            "24h",
+            "7d",
+            "30d"
+          ]
+        },
+        "maxResults": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "suggested": {},
+    "pricing": {
+      "model": "PAY_PER_EVENT",
+      "effectiveAt": "2026-12-17T18:06:19.000Z",
+      "events": {
+        "apify-default-dataset-item": {
+          "title": "Job",
+          "usd": {
+            "FREE": 0.00019,
+            "BRONZE": 0.00019,
+            "SILVER": 0.00017,
+            "GOLD": 0.00015
+          }
+        }
+      }
+    },
+    "outputFields": [
+      "applyUrl",
+      "board",
+      "company",
+      "description",
+      "employmentType",
+      "jobId",
+      "jobType",
+      "jobUrl",
+      "location",
+      "postedAt",
+      "remote",
+      "salary",
+      "salaryCurrency",
+      "salaryMax",
+      "salaryMin",
+      "salaryPeriod",
+      "scrapedAt",
+      "source",
+      "tags",
+      "title",
+      "url"
     ]
   },
   "deepmine/meta-ad-library": {
@@ -3084,6 +4645,9 @@
         "dateTo": {
           "type": "string"
         },
+        "outputFormat": {
+          "type": "string"
+        },
         "proxyConfiguration": {
           "type": "object"
         },
@@ -3117,6 +4681,12 @@
         "housing_ads",
         "employment_ads",
         "credit_ads"
+      ],
+      "outputFormat": [
+        "auto",
+        "native",
+        "curious",
+        "apify"
       ]
     },
     "pricing": {
@@ -3190,6 +4760,161 @@
       "videoHdUrl",
       "videoUrl",
       "videoUrls"
+    ]
+  },
+  "deepmine/facebook-comments-scraper": {
+    "id": "zr30S8WDFvgRPbIBF",
+    "title": "Facebook Comments Scraper",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "startUrls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "url"
+            ]
+          }
+        },
+        "resultsLimit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "includeNestedComments": {
+          "type": "boolean"
+        },
+        "maxRepliesPerComment": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "viewOption": {
+          "type": "string"
+        },
+        "onlyCommentsNewerThan": {
+          "type": "string"
+        },
+        "onlyCommentsOlderThan": {
+          "type": "string"
+        },
+        "proxyConfiguration": {
+          "type": "object"
+        },
+        "residentialFallback": {
+          "type": "boolean"
+        },
+        "postUrls": {
+          "type": "array"
+        },
+        "targetComments": {
+          "type": "integer",
+          "minimum": -1
+        },
+        "orderingMode": {
+          "type": "string"
+        },
+        "includeReplies": {
+          "type": "boolean"
+        },
+        "proxyUrls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "suggested": {
+      "viewOption": [
+        "RANKED_UNFILTERED",
+        "RANKED_THREADED",
+        "RECENT_ACTIVITY"
+      ],
+      "orderingMode": [
+        "MOST_RELEVANT",
+        "NEWEST",
+        "ALL"
+      ]
+    },
+    "pricing": {
+      "model": "PAY_PER_EVENT",
+      "effectiveAt": "2026-12-13T17:39:15.000Z",
+      "events": {
+        "apify-default-dataset-item": {
+          "title": "Comment",
+          "usd": {
+            "FREE": 0.00015,
+            "BRONZE": 0.00015,
+            "SILVER": 0.00013,
+            "GOLD": 0.00012
+          }
+        }
+      }
+    },
+    "outputFields": [
+      "attachmentId",
+      "attachmentImageUrls",
+      "attachmentSource",
+      "attachmentTitle",
+      "attachmentType",
+      "attachmentUrl",
+      "attachmentVideoUrl",
+      "attachments",
+      "author",
+      "commentId",
+      "commentUrl",
+      "commentsCount",
+      "date",
+      "facebookId",
+      "facebookUrl",
+      "feedbackId",
+      "id",
+      "inputUrl",
+      "isAuthorVerified",
+      "isBusinessPageActive",
+      "isReply",
+      "likesCount",
+      "likesCountText",
+      "mentions",
+      "pageAdLibrary",
+      "pageAdLibraryId",
+      "pageId",
+      "pageName",
+      "parentComment",
+      "parentReply",
+      "postDescription",
+      "postId",
+      "postTitle",
+      "postUrl",
+      "profileGender",
+      "profileId",
+      "profileName",
+      "profilePicture",
+      "profileUrl",
+      "reactionAngryCount",
+      "reactionCareCount",
+      "reactionHahaCount",
+      "reactionLikeCount",
+      "reactionLoveCount",
+      "reactionSadCount",
+      "reactionWowCount",
+      "replyToCommentId",
+      "replyToName",
+      "rootCommentId",
+      "scrapedAt",
+      "sharedPostText",
+      "sharedPostUrl",
+      "text",
+      "textLinks",
+      "textSnippet",
+      "threadingDepth",
+      "timestamp"
     ]
   },
   "deepmine/amazon-scraper": {
@@ -3288,6 +5013,9 @@
           "type": "integer",
           "minimum": 0
         },
+        "outputFormat": {
+          "type": "string"
+        },
         "proxyConfiguration": {
           "type": "object"
         },
@@ -3343,6 +5071,11 @@
         "www.amazon.sa",
         "www.amazon.eg",
         "www.amazon.co.za"
+      ],
+      "outputFormat": [
+        "auto",
+        "native",
+        "junglee"
       ]
     },
     "pricing": {
@@ -3779,7 +5512,8 @@
             "new",
             "controversial",
             "old",
-            "qa"
+            "qa",
+            "best"
           ]
         },
         "onlyCommentsNewerThan": {
@@ -3804,7 +5538,8 @@
           "enum": [
             "standard",
             "rag_markdown",
-            "default"
+            "default",
+            "rag-markdown"
           ]
         },
         "proxyConfiguration": {

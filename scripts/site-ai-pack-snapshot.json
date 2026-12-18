@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-12-17",
+  "verifiedAt": "2026-12-18",
   "actors": {
     "deepmine/google-maps-scraper": {
       "id": "deepmine/google-maps-scraper",
@@ -19,8 +19,8 @@
         }
       },
       "runs30": {
-        "total": 507,
-        "succeeded": 494
+        "total": 506,
+        "succeeded": 493
       }
     },
     "deepmine/google-maps-reviews-scraper": {
@@ -41,8 +41,8 @@
         }
       },
       "runs30": {
-        "total": 584,
-        "succeeded": 563
+        "total": 586,
+        "succeeded": 566
       }
     },
     "deepmine/tiktok-scraper": {
@@ -63,8 +63,8 @@
         }
       },
       "runs30": {
-        "total": 21787,
-        "succeeded": 21366
+        "total": 21975,
+        "succeeded": 21554
       }
     },
     "deepmine/tiktok-search-api": {
@@ -85,8 +85,8 @@
         }
       },
       "runs30": {
-        "total": 63658,
-        "succeeded": 62278
+        "total": 65522,
+        "succeeded": 64185
       }
     },
     "deepmine/youtube-scraper": {
@@ -107,8 +107,8 @@
         }
       },
       "runs30": {
-        "total": 1338,
-        "succeeded": 1335
+        "total": 1748,
+        "succeeded": 1744
       }
     },
     "deepmine/linkedin-jobs-search": {
@@ -129,8 +129,8 @@
         }
       },
       "runs30": {
-        "total": 392,
-        "succeeded": 363
+        "total": 389,
+        "succeeded": 361
       }
     },
     "deepmine/instagram-scraper": {
@@ -151,8 +151,8 @@
         }
       },
       "runs30": {
-        "total": 567,
-        "succeeded": 559
+        "total": 725,
+        "succeeded": 714
       }
     },
     "deepmine/instagram-reels-search": {
@@ -173,8 +173,8 @@
         }
       },
       "runs30": {
-        "total": 42224,
-        "succeeded": 40626
+        "total": 43124,
+        "succeeded": 41510
       }
     },
     "deepmine/instagram-hashtag-scraper": {
@@ -195,8 +195,8 @@
         }
       },
       "runs30": {
-        "total": 70,
-        "succeeded": 65
+        "total": 95,
+        "succeeded": 90
       }
     },
     "deepmine/meta-ad-library": {
@@ -217,8 +217,8 @@
         }
       },
       "runs30": {
-        "total": 6810,
-        "succeeded": 6625
+        "total": 7812,
+        "succeeded": 7604
       }
     },
     "deepmine/reddit-scraper": {
@@ -239,8 +239,8 @@
         }
       },
       "runs30": {
-        "total": 4606,
-        "succeeded": 4593
+        "total": 5195,
+        "succeeded": 5169
       }
     },
     "deepmine/threads-scraper": {
@@ -261,8 +261,8 @@
         }
       },
       "runs30": {
-        "total": 3214,
-        "succeeded": 3153
+        "total": 3038,
+        "succeeded": 2974
       }
     },
     "deepmine/amazon-scraper": {
@@ -283,8 +283,8 @@
         }
       },
       "runs30": {
-        "total": 21,
-        "succeeded": 20
+        "total": 22,
+        "succeeded": 21
       }
     },
     "compass/crawler-google-places": {
@@ -390,8 +390,8 @@
         }
       },
       "runs30": {
-        "total": 3732716,
-        "succeeded": 3610008
+        "total": 3726388,
+        "succeeded": 3601883
       }
     },
     "clockworks/tiktok-scraper": {
@@ -511,8 +511,8 @@
         }
       },
       "runs30": {
-        "total": 6240728,
-        "succeeded": 6056327
+        "total": 6250884,
+        "succeeded": 6065163
       }
     },
     "streamers/youtube-scraper": {
@@ -569,8 +569,8 @@
         }
       },
       "runs30": {
-        "total": 2638340,
-        "succeeded": 2605021
+        "total": 2669799,
+        "succeeded": 2635912
       }
     },
     "curious_coder/linkedin-jobs-scraper": {
@@ -595,8 +595,8 @@
         }
       },
       "runs30": {
-        "total": 463984,
-        "succeeded": 456359
+        "total": 467800,
+        "succeeded": 459965
       }
     }
   },

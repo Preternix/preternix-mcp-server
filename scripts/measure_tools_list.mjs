@@ -13,7 +13,7 @@
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 
-const DEFAULT_SERVER = ['npx', '-y', '@preternix/apify-mcp@1.0.0'];
+const DEFAULT_SERVER = ['npx', '-y', '@preternix/apify-mcp@1.0.1'];
 const TIMEOUT_MS = 120_000;
 
 const argv = process.argv.slice(2);

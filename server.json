@@ -2,15 +2,15 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.preternix/apify-mcp",
   "title": "Preternix Apify MCP",
-  "description": "Twelve Apify tools for web search, social posts and transcripts. Set a spend cap per call.",
+  "description": "Twenty Apify tools for web search, social posts, comments and jobs. Set a spend cap per call.",
   "repository": { "url": "https://github.com/DeepMine-Research/preternix-mcp-server", "source": "github" },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@preternix/apify-mcp",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "transport": { "type": "stdio" },
       "environmentVariables": [
         { "name": "APIFY_TOKEN", "description": "An API token from your Apify account.", "format": "string", "isRequired": true, "isSecret": true }

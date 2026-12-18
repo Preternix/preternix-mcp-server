@@ -18,7 +18,7 @@ Add this entry to the `mcpServers` object of the MCP settings file. Keep any ser
   "mcpServers": {
     "preternix": {
       "command": "npx",
-      "args": ["-y", "@preternix/apify-mcp@1.0.0"],
+      "args": ["-y", "@preternix/apify-mcp@1.0.1"],
       "env": {
         "APIFY_TOKEN": "<YOUR_APIFY_TOKEN>",
         "APIFY_MAX_CHARGE_USD": "0.25"
@@ -41,7 +41,7 @@ Leave `autoApprove` empty unless the user asks otherwise, so each paid call need
 
 ## Check that it works
 
-1. Reload MCP servers. The server should list 12 tools, starting with `google_maps_search` and `google_search`.
+1. Reload MCP servers. The server should list 20 tools, starting with `google_maps_search` and `google_search`.
 2. Without a token, the tools still list; a call returns a message that explains where to add the token. That is expected.
 3. With the token in place, run a cheap call: `google_maps_search` with `{"query": "coffee shops", "location": "Austin, TX", "limit": 3}`. It costs about $0.0002 and returns three places with address, phone and website.
 

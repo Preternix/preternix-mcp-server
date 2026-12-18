@@ -129,5 +129,5 @@ test('repo workflow scripts load src/actors.json and the committed templates mat
   assert.match(help.stdout, /^Usage: node scripts\/smoke-n8n\.mjs/);
   const dry = script('smoke-n8n.mjs', '--dry-run');
   assert.equal(dry.status, 0, dry.stderr);
-  assert.match(dry.stdout, /5 n8n workflows reference 16 Actors/);
+  assert.match(dry.stdout, /5 n8n workflows reference 24 Actors/);
 });

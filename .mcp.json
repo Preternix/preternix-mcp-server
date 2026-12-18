@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "preternix-apify": {
+      "command": "npx",
+      "args": ["-y", "@preternix/apify-mcp@latest"],
+      "env": {
+        "APIFY_TOKEN": "${APIFY_TOKEN}"
+      }
+    }
+  }
+}

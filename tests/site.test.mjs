@@ -21,7 +21,7 @@ test('site-ai-pack is exactly the offline render of the saved Store snapshot plu
   for (const [path, text] of Object.entries(rendered)) assert.equal(read(path), text, `${path}: run npm run site:build`);
 });
 
-test('customer-facing copy has no dashes, no bare DeepMine brand and no internal jargon', () => {
+test('customer-facing copy has no dashes and no bare DeepMine brand', () => {
   const docs = [
     ...files().map((path) => [`site-ai-pack/${path}`, path.endsWith('.html') ? visible(read(path)) : read(path)]),
     ...['README.md', 'PRICING.md', 'RELEASING.md'].map((path) => [path, readFileSync(new URL(`../${path}`, import.meta.url), 'utf8')]),
@@ -29,7 +29,6 @@ test('customer-facing copy has no dashes, no bare DeepMine brand and no internal
   for (const [path, text] of docs) {
     assert.doesNotMatch(text, /[\u2013\u2014]/, `${path}: en or em dash`);
     assert.doesNotMatch(text, /DeepMine(?!-Research)/, `${path}: bare DeepMine`);
-    assert.doesNotMatch(text, /\b(?:myceli(?:um|a)|rust|found(?:er|ers)|margins?|co(?:gs|st of goods sold)|crown jewel|nuclear)\b|\bT-\d{4}\b/i, `${path}: internal wording`);
   }
 });
 

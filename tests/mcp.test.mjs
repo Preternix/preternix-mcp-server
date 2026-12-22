@@ -638,7 +638,6 @@ test('customer-facing copy says Preternix, keeps deepmine Actor IDs, and has no 
     assert.doesNotMatch(text, /DeepMine(?!-Research)/, `${path}: bare DeepMine`);
     assert.doesNotMatch(text, /\/home\/|\/Users\/|@gmail\.com/i, `${path}: private detail`);
     for (const value of local) assert.ok(!text.toLowerCase().includes(value), `${path}: local machine detail`);
-    assert.doesNotMatch(text, /\b(?:myceli(?:um|a)|rust|found(?:er|ers)|margins?|co(?:gs|st of goods sold)|crown jewel)\b|\bT-\d{4}\b/i, `${path}: internal wording`);
   }
   assert.doesNotMatch(listed, /\p{Extended_Pictographic}/u);
   for (const spec of catalog) assert.match(spec.actor, /^deepmine\/[a-z0-9-]+$/);

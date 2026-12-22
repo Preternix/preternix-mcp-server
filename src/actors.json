@@ -301,10 +301,10 @@
         "apify-default-dataset-item": {
           "title": "Place",
           "usd": {
-            "BRONZE": 0.00007,
             "FREE": 0.00007,
-            "GOLD": 0.00005,
-            "SILVER": 0.00006
+            "BRONZE": 0.00007,
+            "SILVER": 0.00006,
+            "GOLD": 0.00005
           }
         }
       }
@@ -986,15 +986,15 @@
     },
     "pricing": {
       "model": "PAY_PER_EVENT",
-      "effectiveAt": "2026-12-17T01:11:02.000Z",
+      "effectiveAt": "2026-12-19T02:05:16.000Z",
       "events": {
         "apify-default-dataset-item": {
           "title": "Result",
           "usd": {
-            "FREE": 0.00012,
-            "BRONZE": 0.00012,
-            "SILVER": 0.0001,
-            "GOLD": 0.00009
+            "FREE": 0.00008,
+            "BRONZE": 0.00008,
+            "SILVER": 0.00008,
+            "GOLD": 0.00008
           }
         }
       }
@@ -1260,14 +1260,14 @@
     "suggested": {},
     "pricing": {
       "model": "PAY_PER_EVENT",
-      "effectiveAt": "2026-12-13T17:39:00.000Z",
+      "effectiveAt": "2026-12-20T04:16:08.000Z",
       "events": {
         "apify-default-dataset-item": {
           "title": "Profile",
           "usd": {
-            "FREE": 0.00059,
-            "BRONZE": 0.00059,
-            "SILVER": 0.00052,
+            "FREE": 0.00049,
+            "BRONZE": 0.00049,
+            "SILVER": 0.00047,
             "GOLD": 0.00045
           }
         }
@@ -1560,15 +1560,15 @@
     "suggested": {},
     "pricing": {
       "model": "PAY_PER_EVENT",
-      "effectiveAt": "2026-12-13T17:39:00.000Z",
+      "effectiveAt": "2026-12-19T02:05:17.000Z",
       "events": {
         "apify-default-dataset-item": {
           "title": "Profile",
           "usd": {
-            "FREE": 0.00079,
-            "BRONZE": 0.00079,
-            "SILVER": 0.00069,
-            "GOLD": 0.00059
+            "FREE": 0.00029,
+            "BRONZE": 0.00029,
+            "SILVER": 0.00027,
+            "GOLD": 0.00025
           }
         }
       }
@@ -1839,15 +1839,15 @@
     },
     "pricing": {
       "model": "PAY_PER_EVENT",
-      "effectiveAt": "2026-12-13T17:38:51.000Z",
+      "effectiveAt": "2026-12-21T20:24:33.000Z",
       "events": {
         "apify-default-dataset-item": {
           "title": "result",
           "usd": {
-            "FREE": 0.00024,
-            "BRONZE": 0.00024,
-            "SILVER": 0.00021,
-            "GOLD": 0.00017
+            "FREE": 0.00015,
+            "BRONZE": 0.00015,
+            "SILVER": 0.00014,
+            "GOLD": 0.00012
           }
         }
       }
@@ -2148,15 +2148,15 @@
     },
     "pricing": {
       "model": "PAY_PER_EVENT",
-      "effectiveAt": "2026-12-13T17:38:52.000Z",
+      "effectiveAt": "2026-12-19T17:42:23.000Z",
       "events": {
         "apify-default-dataset-item": {
           "title": "Video",
           "usd": {
-            "FREE": 0.00025,
-            "BRONZE": 0.00025,
-            "SILVER": 0.00022,
-            "GOLD": 0.00019
+            "FREE": 0.00017,
+            "BRONZE": 0.00017,
+            "SILVER": 0.00016,
+            "GOLD": 0.00015
           }
         }
       }
@@ -2595,10 +2595,10 @@
         "apify-default-dataset-item": {
           "title": "Video",
           "usd": {
-            "BRONZE": 0.00025,
             "FREE": 0.00025,
-            "GOLD": 0.00019,
-            "SILVER": 0.00022
+            "BRONZE": 0.00025,
+            "SILVER": 0.00022,
+            "GOLD": 0.00019
           }
         }
       }
@@ -3101,10 +3101,10 @@
         "apify-default-dataset-item": {
           "title": "Result",
           "usd": {
-            "BRONZE": 0.00007,
             "FREE": 0.00007,
-            "GOLD": 0.00005,
-            "SILVER": 0.00006
+            "BRONZE": 0.00007,
+            "SILVER": 0.00006,
+            "GOLD": 0.00005
           }
         }
       }
@@ -3429,10 +3429,10 @@
         "apify-default-dataset-item": {
           "title": "Result",
           "usd": {
-            "BRONZE": 0.00015,
             "FREE": 0.00015,
-            "GOLD": 0.00012,
-            "SILVER": 0.00013
+            "BRONZE": 0.00015,
+            "SILVER": 0.00013,
+            "GOLD": 0.00012
           }
         }
       }
@@ -3780,10 +3780,10 @@
         "apify-default-dataset-item": {
           "title": "Result",
           "usd": {
-            "BRONZE": 0.00007,
             "FREE": 0.00007,
-            "GOLD": 0.00005,
-            "SILVER": 0.00006
+            "BRONZE": 0.00007,
+            "SILVER": 0.00006,
+            "GOLD": 0.00005
           }
         }
       }
@@ -5556,10 +5556,10 @@
         "apify-default-dataset-item": {
           "title": "Result",
           "usd": {
-            "BRONZE": 0.00007,
             "FREE": 0.00007,
-            "GOLD": 0.00005,
-            "SILVER": 0.00006
+            "BRONZE": 0.00007,
+            "SILVER": 0.00006,
+            "GOLD": 0.00005
           }
         }
       }

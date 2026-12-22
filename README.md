@@ -86,18 +86,18 @@ If the node only offers an SSE endpoint, use the [standalone workflows](#n8n-wor
 
 Use `instagram_reels_search` or `tiktok_search` for topics. Use `instagram_scrape` for posts, profiles and comments, or `tiktok_scrape` for videos from known accounts and links. For YouTube, use `youtube_scrape` for video metadata and `youtube_transcripts` for spoken text. Use `instagram_profiles` for profile details and `instagram_related_profiles` for similar accounts. For comment threads, use `facebook_comments`, `tiktok_comments` or `reddit_comments`. For jobs beyond LinkedIn, use `google_jobs_search` or `job_boards_search`.
 
-Store links use the Preternix account name `deepmine`. Calls use permanent Actor IDs. Prices below are USD per 1,000 results as of December 17, 2026. See [pricing by plan](PRICING.md).
+Store links use the Preternix account name `deepmine`. Calls use permanent Actor IDs. Prices below are USD per 1,000 results as of December 21, 2026. See [pricing by plan](PRICING.md).
 
 | MCP tool | Apify Store | Price per 1,000 (Free / Business) | Example arguments |
 | --- | --- | --- | --- |
 | `google_maps_search` | [Google Maps Scraper](https://apify.com/deepmine/google-maps-scraper) | $0.07 / $0.05 | `{"query":"coffee shops","location":"Austin, TX, USA","limit":5}` |
 | `google_search` | [Google Search Scraper](https://apify.com/deepmine/google-search-scraper) | $0.18 / $0.12 | `{"query":"best crm for startups","limit":10}` |
 | `instagram_reels_search` | [Instagram Reels Search](https://apify.com/deepmine/instagram-reels-search) | $0.65 / $0.49 | `{"query":"home workout","sort":"views","period":"month","limit":10}` |
-| `instagram_scrape` | [Instagram Scraper](https://apify.com/deepmine/instagram-scraper) | $0.12 / $0.09 | `{"targets":["nasa"],"type":"posts","limit":5}` |
-| `instagram_profiles` | [Instagram Profile Scraper](https://apify.com/deepmine/instagram-profile-scraper) | $0.59 / $0.45 | `{"usernames":["natgeo"],"limit":1}` |
-| `instagram_related_profiles` | [Instagram Related Profiles](https://apify.com/deepmine/instagram-related-profiles) | $0.79 / $0.59 | `{"usernames":["lilylifts"],"limit":10}` |
-| `tiktok_search` | [TikTok Search API](https://apify.com/deepmine/tiktok-search-api) | $0.24 / $0.17 | `{"query":"specialty coffee","sort":"views","period":"month","limit":10}` |
-| `tiktok_scrape` | [TikTok Scraper](https://apify.com/deepmine/tiktok-scraper) | $0.25 / $0.19 | `{"targets":["@duolingo"],"postedAfter":"30 days","limit":5}` |
+| `instagram_scrape` | [Instagram Scraper](https://apify.com/deepmine/instagram-scraper) | $0.08 / $0.08 | `{"targets":["nasa"],"type":"posts","limit":5}` |
+| `instagram_profiles` | [Instagram Profile Scraper](https://apify.com/deepmine/instagram-profile-scraper) | $0.49 / $0.45 | `{"usernames":["natgeo"],"limit":1}` |
+| `instagram_related_profiles` | [Instagram Related Profiles](https://apify.com/deepmine/instagram-related-profiles) | $0.29 / $0.25 | `{"usernames":["lilylifts"],"limit":10}` |
+| `tiktok_search` | [TikTok Search API](https://apify.com/deepmine/tiktok-search-api) | $0.15 / $0.12 | `{"query":"specialty coffee","sort":"views","period":"month","limit":10}` |
+| `tiktok_scrape` | [TikTok Scraper](https://apify.com/deepmine/tiktok-scraper) | $0.17 / $0.15 | `{"targets":["@duolingo"],"postedAfter":"30 days","limit":5}` |
 | `tiktok_comments` | [TikTok Comments Scraper](https://apify.com/deepmine/tiktok-comments-scraper) | $0.15 / $0.10 | `{"urls":["https://www.tiktok.com/@zachking/video/7655004069190192398"],"limit":10}` |
 | `youtube_scrape` | [YouTube Scraper](https://apify.com/deepmine/youtube-scraper) | $0.25 / $0.19 | `{"query":"home espresso","sort":"views","limit":5}` |
 | `youtube_transcripts` | [YouTube Captions API](https://apify.com/deepmine/youtube-captions-api) | $0.39 / $0.29 | `{"urls":["https://www.youtube.com/watch?v=9bZkp7q19f0"],"language":"en"}` |

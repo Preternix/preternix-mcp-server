@@ -7,11 +7,11 @@ Apify bills each saved result. The MCP server adds no fee. Rates below are in US
 | `google_maps_search` | [google-maps-scraper](https://apify.com/deepmine/google-maps-scraper): Place | $0.00007 | $0.00007 | $0.00006 | $0.00005 | 2026-12-13 |
 | `google_search` | [google-search-scraper](https://apify.com/deepmine/google-search-scraper): Search result | $0.00018 | $0.00015 | $0.00013 | $0.00012 | 2026-10-30 |
 | `instagram_reels_search` | [instagram-reels-search](https://apify.com/deepmine/instagram-reels-search): Reel | $0.00065 | $0.00065 | $0.00055 | $0.00049 | 2026-12-13 |
-| `instagram_scrape` | [instagram-scraper](https://apify.com/deepmine/instagram-scraper): Result | $0.00012 | $0.00012 | $0.0001 | $0.00009 | 2026-12-17 |
-| `instagram_profiles` | [instagram-profile-scraper](https://apify.com/deepmine/instagram-profile-scraper): Profile | $0.00059 | $0.00059 | $0.00052 | $0.00045 | 2026-12-13 |
-| `instagram_related_profiles` | [instagram-related-profiles](https://apify.com/deepmine/instagram-related-profiles): Profile | $0.00079 | $0.00079 | $0.00069 | $0.00059 | 2026-12-13 |
-| `tiktok_search` | [tiktok-search-api](https://apify.com/deepmine/tiktok-search-api): result | $0.00024 | $0.00024 | $0.00021 | $0.00017 | 2026-12-13 |
-| `tiktok_scrape` | [tiktok-scraper](https://apify.com/deepmine/tiktok-scraper): Video | $0.00025 | $0.00025 | $0.00022 | $0.00019 | 2026-12-13 |
+| `instagram_scrape` | [instagram-scraper](https://apify.com/deepmine/instagram-scraper): Result | $0.00008 | $0.00008 | $0.00008 | $0.00008 | 2026-12-19 |
+| `instagram_profiles` | [instagram-profile-scraper](https://apify.com/deepmine/instagram-profile-scraper): Profile | $0.00049 | $0.00049 | $0.00047 | $0.00045 | 2026-12-20 |
+| `instagram_related_profiles` | [instagram-related-profiles](https://apify.com/deepmine/instagram-related-profiles): Profile | $0.00029 | $0.00029 | $0.00027 | $0.00025 | 2026-12-19 |
+| `tiktok_search` | [tiktok-search-api](https://apify.com/deepmine/tiktok-search-api): result | $0.00015 | $0.00015 | $0.00014 | $0.00012 | 2026-12-21 |
+| `tiktok_scrape` | [tiktok-scraper](https://apify.com/deepmine/tiktok-scraper): Video | $0.00017 | $0.00017 | $0.00016 | $0.00015 | 2026-12-19 |
 | `tiktok_comments` | [tiktok-comments-scraper](https://apify.com/deepmine/tiktok-comments-scraper): Comment | $0.00015 | $0.00015 | $0.00012 | $0.0001 | 2026-12-13 |
 | `youtube_scrape` | [youtube-scraper](https://apify.com/deepmine/youtube-scraper): Video | $0.00025 | $0.00025 | $0.00022 | $0.00019 | 2026-12-13 |
 | `youtube_transcripts` | [youtube-captions-api](https://apify.com/deepmine/youtube-captions-api): Transcript | $0.00039 | $0.00039 | $0.00035 | $0.00029 | 2026-12-17 |

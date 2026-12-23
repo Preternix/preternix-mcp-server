@@ -36,7 +36,12 @@ function project(field) {
 }
 
 async function getData(url) {
-  const response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(20_000) });
+  let response;
+  for (let attempt = 0; attempt < 6; attempt += 1) {
+    response = await fetch(url, { redirect: 'error', signal: AbortSignal.timeout(20_000) });
+    if (response.status !== 429 && response.status < 500) break;
+    await new Promise((resolve) => setTimeout(resolve, 500 * 2 ** attempt + Math.random() * 500));  // the public API limits bursts
+  }
   if (!response.ok) throw new Error(`Apify returned HTTP ${response.status} for ${url}`);
   return (await response.json()).data;
 }

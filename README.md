@@ -2,6 +2,26 @@
 
 # Preternix Apify MCP
 
+**5x to 30x cheaper on the nine jobs below. $0 start fee. No login or cookies for the sites.** Add one server to Claude, Cursor or any MCP client:
+
+```sh
+claude mcp add --transport stdio preternix -- npx -y @preternix/apify-mcp@1.0.2
+```
+
+| Job | You use today | Tool | Starter | Business | Cheaper |
+|---|---|---|---:|---:|---:|
+| Google Maps places | `compass/crawler-google-places` | `google_maps_search` | $3.00 to **$0.07** | $1.50 to **$0.05** | **30x** |
+| Instagram posts | `apify/instagram-scraper` | `instagram_scrape` | $2.30 to **$0.08** | $1.50 to **$0.08** | **18x** |
+| TikTok videos | `clockworks/tiktok-scraper` | `tiktok_scrape` | $3.00 to **$0.17** | $1.70 to **$0.15** | **11x** |
+| YouTube videos | `streamers/youtube-scraper` | `youtube_scrape` | $3.00 to **$0.25** | $2.40 to **$0.19** | **11x** |
+| LinkedIn jobs | `curious_coder/linkedin-jobs-scraper` | `linkedin_jobs_search` | $1.00 to **$0.055** | $1.00 to **$0.049** | **18x** |
+| Facebook comments | `apify/facebook-comments-scraper` | `facebook_comments` | $2.00 to **$0.15** | $1.40 to **$0.12** | **11x** |
+| Meta Ad Library ads | `curious_coder/facebook-ads-library-scraper` | `meta_ads_search` | $0.75 to **$0.13** | $0.75 to **$0.10** | **5x** |
+| Reddit posts | `automation-lab/reddit-scraper` | `reddit_search` | $1.00 to **$0.07** | $0.60 to **$0.05** | **12x** |
+| Amazon products | `junglee/Amazon-crawler` | `amazon_products` | $4.00 to **$0.25** | $3.00 to **$0.19** | **15x** |
+
+USD per 1,000 results, Apify Store list prices checked December 22, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down, before start fees and add-ons.
+
 Search public web data with 20 MCP tools. Each call runs one Apify Actor and bills your Apify account per saved result. The server sets a $1 charge cap per call by default.
 
 Ask your client to run `google_maps_search` with `{"query":"coffee shops","location":"Austin, TX","limit":1,"fields":["title","website"]}`. Check `items` for the place and `priceNote` for the estimated charge.
@@ -27,7 +47,7 @@ Open the client's private MCP configuration. Merge the `preternix` entry into `m
   "mcpServers": {
     "preternix": {
       "command": "npx",
-      "args": ["-y", "@preternix/apify-mcp@1.0.1"],
+      "args": ["-y", "@preternix/apify-mcp@1.0.2"],
       "env": { "APIFY_TOKEN": "<YOUR_APIFY_TOKEN>" }
     }
   }
@@ -41,7 +61,7 @@ Export `APIFY_TOKEN` before starting the client. Add this entry to your [MCP con
 ```toml
 [mcp_servers.preternix]
 command = "npx"
-args = ["-y", "@preternix/apify-mcp@1.0.1"]
+args = ["-y", "@preternix/apify-mcp@1.0.2"]
 env_vars = ["APIFY_TOKEN"]
 ```
 
@@ -50,12 +70,12 @@ env_vars = ["APIFY_TOKEN"]
 Start Claude Code from a shell with `APIFY_TOKEN` exported. Register the server once.
 
 ```sh
-claude mcp add --transport stdio preternix -- npx -y @preternix/apify-mcp@1.0.1
+claude mcp add --transport stdio preternix -- npx -y @preternix/apify-mcp@1.0.2
 ```
 
 ## Streamable HTTP
 
-With `APIFY_TOKEN` set, run `npx -y @preternix/apify-mcp@1.0.1 --http`. The endpoint accepts stateless JSON requests at `http://127.0.0.1:3000/mcp`. Set `MCP_HTTP_PORT` to change the port.
+With `APIFY_TOKEN` set, run `npx -y @preternix/apify-mcp@1.0.2 --http`. The endpoint accepts stateless JSON requests at `http://127.0.0.1:3000/mcp`. Set `MCP_HTTP_PORT` to change the port.
 
 For remote clients, use an HTTPS reverse proxy. Set `MCP_HTTP_ALLOWED_HOSTS` to the proxy hostname, including any nonstandard port. Separate multiple hosts with commas. Change `MCP_HTTP_HOST` only if the proxy needs another bind address.
 
@@ -86,7 +106,7 @@ If the node only offers an SSE endpoint, use the [standalone workflows](#n8n-wor
 
 Use `instagram_reels_search` or `tiktok_search` for topics. Use `instagram_scrape` for posts, profiles and comments, or `tiktok_scrape` for videos from known accounts and links. For YouTube, use `youtube_scrape` for video metadata and `youtube_transcripts` for spoken text. Use `instagram_profiles` for profile details and `instagram_related_profiles` for similar accounts. For comment threads, use `facebook_comments`, `tiktok_comments` or `reddit_comments`. For jobs beyond LinkedIn, use `google_jobs_search` or `job_boards_search`.
 
-Store links use the Preternix account name `deepmine`. Calls use permanent Actor IDs. Prices below are USD per 1,000 results as of December 21, 2026. See [pricing by plan](PRICING.md).
+Store links use the Preternix account name `deepmine`. Calls use permanent Actor IDs. Prices below are USD per 1,000 results as of December 22, 2026. See [pricing by plan](PRICING.md).
 
 | MCP tool | Apify Store | Price per 1,000 (Free / Business) | Example arguments |
 | --- | --- | --- | --- |

@@ -301,10 +301,10 @@
         "apify-default-dataset-item": {
           "title": "Place",
           "usd": {
-            "FREE": 0.00007,
             "BRONZE": 0.00007,
-            "SILVER": 0.00006,
-            "GOLD": 0.00005
+            "FREE": 0.00007,
+            "GOLD": 0.00005,
+            "SILVER": 0.00006
           }
         }
       }
@@ -1919,6 +1919,7 @@
       "relatedSearches",
       "repostCount",
       "reposts",
+      "scrapedAt",
       "shares",
       "shortDesc",
       "soundAlbum",
@@ -2595,10 +2596,10 @@
         "apify-default-dataset-item": {
           "title": "Video",
           "usd": {
-            "FREE": 0.00025,
             "BRONZE": 0.00025,
-            "SILVER": 0.00022,
-            "GOLD": 0.00019
+            "FREE": 0.00025,
+            "GOLD": 0.00019,
+            "SILVER": 0.00022
           }
         }
       }
@@ -3101,10 +3102,10 @@
         "apify-default-dataset-item": {
           "title": "Result",
           "usd": {
-            "FREE": 0.00007,
             "BRONZE": 0.00007,
-            "SILVER": 0.00006,
-            "GOLD": 0.00005
+            "FREE": 0.00007,
+            "GOLD": 0.00005,
+            "SILVER": 0.00006
           }
         }
       }
@@ -3429,10 +3430,10 @@
         "apify-default-dataset-item": {
           "title": "Result",
           "usd": {
-            "FREE": 0.00015,
             "BRONZE": 0.00015,
-            "SILVER": 0.00013,
-            "GOLD": 0.00012
+            "FREE": 0.00015,
+            "GOLD": 0.00012,
+            "SILVER": 0.00013
           }
         }
       }
@@ -3780,10 +3781,10 @@
         "apify-default-dataset-item": {
           "title": "Result",
           "usd": {
-            "FREE": 0.00007,
             "BRONZE": 0.00007,
-            "SILVER": 0.00006,
-            "GOLD": 0.00005
+            "FREE": 0.00007,
+            "GOLD": 0.00005,
+            "SILVER": 0.00006
           }
         }
       }
@@ -4024,7 +4025,9 @@
           "type": "string",
           "enum": [
             "relevance",
-            "newest"
+            "newest",
+            "relevant",
+            "recent"
           ]
         },
         "employmentTypes": {
@@ -4053,7 +4056,13 @@
               "Mid-Senior level",
               "Director",
               "Executive",
-              "Not Applicable"
+              "Not Applicable",
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6"
             ]
           }
         },
@@ -4183,7 +4192,8 @@
             "native",
             "curious_coder",
             "valig",
-            "bebity"
+            "bebity",
+            "kaix"
           ]
         },
         "proxyConfiguration": {
@@ -4212,10 +4222,12 @@
       "applicants",
       "applicantsCount",
       "applicantsText",
+      "applicationMethod",
       "applicationsCount",
       "applyType",
       "applyUrl",
       "benefits",
+      "closedNotice",
       "company",
       "companyAddress",
       "companyAffiliatedPages",
@@ -4236,6 +4248,7 @@
       "companyInput",
       "companyLinkedinUrl",
       "companyLogo",
+      "companyLogoUrl",
       "companyName",
       "companyOfficeLocations",
       "companyPostalCode",
@@ -4251,6 +4264,7 @@
       "companyType",
       "companyUrl",
       "companyWebsite",
+      "compensationSalary",
       "contactEmail",
       "contractType",
       "description",
@@ -4274,6 +4288,7 @@
       "jobPosterProfileUrl",
       "jobPosterTitle",
       "jobPosterUrl",
+      "jobSlug",
       "jobState",
       "jobUrl",
       "keywordMatchScore",
@@ -4822,10 +4837,7 @@
           "type": "boolean"
         },
         "proxyUrls": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
+          "type": "array"
         }
       },
       "additionalProperties": false
@@ -4835,11 +4847,6 @@
         "RANKED_UNFILTERED",
         "RANKED_THREADED",
         "RECENT_ACTIVITY"
-      ],
-      "orderingMode": [
-        "MOST_RELEVANT",
-        "NEWEST",
-        "ALL"
       ]
     },
     "pricing": {
@@ -4975,7 +4982,12 @@
             "price-desc",
             "avg-review",
             "newest",
-            "best-sellers"
+            "best-sellers",
+            "relevance",
+            "price-low-to-high",
+            "price-high-to-low",
+            "avg-customer-review",
+            "newest-arrivals"
           ]
         },
         "includeSponsored": {
@@ -5144,6 +5156,7 @@
       "isPrime",
       "isSponsored",
       "isbn13",
+      "itemHighlights",
       "listFullName",
       "listName",
       "listPrice",
@@ -5415,7 +5428,10 @@
             "new",
             "top",
             "rising",
-            "controversial"
+            "controversial",
+            "",
+            "relevance",
+            "comments"
           ]
         },
         "time": {
@@ -5556,10 +5572,10 @@
         "apify-default-dataset-item": {
           "title": "Result",
           "usd": {
-            "FREE": 0.00007,
             "BRONZE": 0.00007,
-            "SILVER": 0.00006,
-            "GOLD": 0.00005
+            "FREE": 0.00007,
+            "GOLD": 0.00005,
+            "SILVER": 0.00006
           }
         }
       }

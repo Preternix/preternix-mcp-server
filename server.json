@@ -4,13 +4,13 @@
   "title": "Preternix Apify MCP",
   "description": "Twenty Apify tools for web search, social posts, comments and jobs. Set a spend cap per call.",
   "repository": { "url": "https://github.com/Preternix/preternix-mcp-server", "source": "github" },
-  "version": "1.0.1",
+  "version": "1.0.2",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@preternix/apify-mcp",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "transport": { "type": "stdio" },
       "environmentVariables": [
         { "name": "APIFY_TOKEN", "description": "An API token from your Apify account.", "format": "string", "isRequired": true, "isSecret": true }

@@ -1,6 +1,6 @@
 {
   "name": "@preternix/apify-mcp",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "mcpName": "com.preternix/apify-mcp",
   "description": "Twenty MCP tools for public web data on Apify, with field selection and a spend cap per call.",
   "keywords": ["mcp", "model-context-protocol", "apify", "preternix", "ai-agents", "scraper", "leads"],
@@ -8,7 +8,7 @@
   "author": "Preternix",
   "type": "module",
   "engines": { "node": ">=22" },
-  "bin": { "preternix-apify-mcp": "./dist/cli.js" },
+  "bin": { "preternix-apify-mcp": "dist/cli.js" },
   "files": ["dist", "n8n-workflows", "server.json", "PRICING.md"],
   "repository": { "type": "git", "url": "git+https://github.com/Preternix/preternix-mcp-server.git" },
   "homepage": "https://github.com/Preternix/preternix-mcp-server#readme",

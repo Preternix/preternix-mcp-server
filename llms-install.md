@@ -18,7 +18,7 @@ Add this entry to the `mcpServers` object of the MCP settings file. Keep any ser
   "mcpServers": {
     "preternix": {
       "command": "npx",
-      "args": ["-y", "@preternix/apify-mcp@1.0.1"],
+      "args": ["-y", "@preternix/apify-mcp@1.0.2"],
       "env": {
         "APIFY_TOKEN": "<YOUR_APIFY_TOKEN>",
         "APIFY_MAX_CHARGE_USD": "0.25"

@@ -2335,11 +2335,20 @@
         },
         "proxyConfiguration": {
           "type": "object"
+        },
+        "outputFormat": {
+          "type": "string"
         }
       },
       "additionalProperties": false
     },
-    "suggested": {},
+    "suggested": {
+      "outputFormat": [
+        "auto",
+        "native",
+        "clockworks"
+      ]
+    },
     "pricing": {
       "model": "PAY_PER_EVENT",
       "effectiveAt": "2026-12-13T17:38:53.000Z",

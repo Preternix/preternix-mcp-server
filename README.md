@@ -2,6 +2,8 @@
 
 # Preternix Apify MCP
 
+## Switch from Compass, Clockworks, Streamers or Apify in 10 seconds
+
 **5x to 30x cheaper on the nine jobs below. $0 start fee. No login or cookies for the sites.** Add one server to Claude, Cursor or any MCP client:
 
 ```sh
@@ -20,7 +22,7 @@ claude mcp add --transport stdio preternix -- npx -y @preternix/apify-mcp@1.0.2
 | Reddit posts | `automation-lab/reddit-scraper` | `reddit_search` | $1.00 to **$0.07** | $0.60 to **$0.05** | **12x** |
 | Amazon products | `junglee/Amazon-crawler` | `amazon_products` | $4.00 to **$0.25** | $3.00 to **$0.19** | **15x** |
 
-USD per 1,000 results, Apify Store list prices checked December 22, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down, before start fees and add-ons.
+USD per 1,000 results, Apify Store list prices checked December 24, 2026. "Cheaper" is the smallest gap over the Free, Starter, Scale and Business plans, rounded down, before start fees and add-ons.
 
 Search public web data with 20 MCP tools. Each call runs one Apify Actor and bills your Apify account per saved result. The server sets a $1 charge cap per call by default.
 
@@ -106,7 +108,7 @@ If the node only offers an SSE endpoint, use the [standalone workflows](#n8n-wor
 
 Use `instagram_reels_search` or `tiktok_search` for topics. Use `instagram_scrape` for posts, profiles and comments, or `tiktok_scrape` for videos from known accounts and links. For YouTube, use `youtube_scrape` for video metadata and `youtube_transcripts` for spoken text. Use `instagram_profiles` for profile details and `instagram_related_profiles` for similar accounts. For comment threads, use `facebook_comments`, `tiktok_comments` or `reddit_comments`. For jobs beyond LinkedIn, use `google_jobs_search` or `job_boards_search`.
 
-Store links use the Preternix account name `deepmine`. Calls use permanent Actor IDs. Prices below are USD per 1,000 results as of December 22, 2026. See [pricing by plan](PRICING.md).
+Store links use the Preternix account name `deepmine`. Calls use permanent Actor IDs. Prices below are USD per 1,000 results as of December 24, 2026. See [pricing by plan](PRICING.md).
 
 | MCP tool | Apify Store | Price per 1,000 (Free / Business) | Example arguments |
 | --- | --- | --- | --- |
